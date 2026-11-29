@@ -1,0 +1,480 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #7C3AED;
+    --primary-dark: #6D28D9;
+    --secondary: #A78BFA;
+    --background: #F5F3FF;
+    --surface: #FFFFFF;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    --radius: 18px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 25px;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+
+
+header {
+    max-width: 950px;
+    margin: 0 auto 30px;
+    padding: 35px 25px;
+    text-align: center;
+
+    background: linear-gradient(135deg, #7C3AED, #A78BFA);
+    color: white;
+
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.25);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 17px;
+    opacity: 0.95;
+}
+
+
+#theme-btn {
+    background: white;
+    color: var(--primary);
+    font-weight: bold;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 30px;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#theme-btn:hover {
+    background: #F3E8FF;
+    transform: translateY(-3px);
+}
+
+
+
+#app {
+    max-width: 950px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+
+section {
+    background: var(--surface);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    transition: background 0.3s, transform 0.3s;
+}
+
+section h2 {
+    font-size: 21px;
+    margin-bottom: 22px;
+    color: var(--primary);
+}
+
+
+
+#mood-selector {
+    grid-column: 1 / -1;
+}
+
+
+
+#playlist-section,
+#custom-section {
+    min-width: 0;
+}
+
+/* ===== 6. MOOD BUTTONS - GRID ===== */
+
+#mood-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+#mood-buttons button {
+    min-height: 100px;
+    padding: 20px 12px;
+
+    border: 2px solid transparent;
+    border-radius: 15px;
+
+    font-size: 16px;
+    font-weight: 700;
+    color: #374151;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: 0.3s;
+}
+
+#mood-buttons button:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+#mood-buttons button.selected {
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 15px rgba(124, 58, 237, 0.3);
+    transform: scale(1.04);
+}
+
+
+
+button {
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+#surprise-btn,
+#add-btn {
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+#surprise-btn {
+    margin-top: 22px;
+}
+
+#surprise-btn:hover,
+#add-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(124, 58, 237, 0.25);
+}
+
+
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 2px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-family: inherit;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+}
+
+#search-input {
+    margin-bottom: 15px;
+}
+
+
+
+#playlist {
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#playlist li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 15px;
+
+    background: #F5F3FF;
+    border: 1px solid #E9D5FF;
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+#playlist li:hover {
+    transform: translateX(5px);
+    background: #EDE9FE;
+}
+
+#playlist li span {
+    flex: 1;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+
+#playlist li button {
+    flex-shrink: 0;
+    background: #FEE2E2;
+    color: #DC2626;
+
+    border: none;
+    border-radius: 8px;
+
+    width: 35px;
+    height: 35px;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#playlist li button:hover {
+    background: #DC2626;
+    color: white;
+}
+
+
+
+#custom-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#custom-section h2 {
+    margin-bottom: 8px;
+}
+
+#feedback-msg {
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 24px;
+}
+
+
+
+footer {
+    max-width: 950px;
+    margin: 25px auto 0;
+    padding: 20px;
+
+    text-align: center;
+
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    color: var(--muted);
+}
+
+#mood-count {
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 800;
+    padding: 0 5px;
+}
+
+
+
+.animated {
+    animation: apparition 1s ease;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#playlist-section:not(.hidden) {
+    animation: playlistAppear 0.5s ease;
+}
+
+@keyframes playlistAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+.hidden {
+    display: none;
+}
+
+
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 4px;
+}
+
+
+.dark-mode {
+    --background: #111827;
+    --surface: #1F2937;
+    --text: #F9FAFB;
+    --muted: #D1D5DB;
+    --border: #374151;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    background: var(--background);
+    color: var(--text);
+}
+
+.dark-mode section,
+.dark-mode footer {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.dark-mode section h2 {
+    color: #C4B5FD;
+}
+
+.dark-mode input {
+    background: #374151;
+    color: white;
+    border-color: #4B5563;
+}
+
+.dark-mode input::placeholder {
+    color: #D1D5DB;
+}
+
+.dark-mode #playlist li {
+    background: #374151;
+    border-color: #4B5563;
+    color: white;
+}
+
+.dark-mode #playlist li:hover {
+    background: #4B5563;
+}
+
+.dark-mode #mood-count {
+    color: #C4B5FD;
+}
+
+
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    #app {
+        grid-template-columns: 1fr;
+    }
+
+    #mood-selector {
+        grid-column: auto;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 22px;
+    }
+}
+
+
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    section h2 {
+        font-size: 18px;
+    }
+
+    #mood-buttons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    #mood-buttons button {
+        min-height: 85px;
+        font-size: 14px;
+    }
+
+    #playlist li {
+        padding: 10px;
+    }
+}

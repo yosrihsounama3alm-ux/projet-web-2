@@ -7,38 +7,48 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="header">
-<h1>🎵 MoodTunes</h1>
-<p id="subtitle">Dis-moi comment tu vas, je te fais une playlist !</p>
-</header>
-<main id="app">
-<section id="mood-selector">
-<h2>Comment tu te sens aujourd'hui ?</h2>
-<div id="mood-buttons">
-<!-- Les boutons seront ajoutés ici -->
-</div>
-</section>
-<section id="playlist-section" class="hidden">
-<h2 id="playlist-title"></h2>
-<ul id="playlist"></ul>
-</section>
-<section id="custom-section">
-<h2>Ajoute ta propre chanson 🎤</h2>
-<div id="add-song-form">
-
-🌟 TP JavaScript – Manipulation du DOM | L1 Informatique Année 2026-2027
-
-Durée : 3 heures | Documents autorisés : IA + cours Page [3]
-<input type="text" id="song-input" placeholder="Titre - Artiste">
-<button id="add-btn">Ajouter</button>
-</div>
-<p id="feedback-msg"></p>
-</section>
-</main>
-<footer id="footer">
-<p>Tu as sélectionné <span id="mood-count">0</span> humeur(s)
-aujourd'hui.</p>
-</footer>
-<script src="script.js"></script>
+    <header id="header">
+        <h1>🎵 MoodTunes</h1>
+        <p id="subtitle">Dis-moi comment tu vas !</p>
+        <button id="theme-btn">🌙 Mode nuit</button>
+    </header>
+    
+    <main id="app">
+    
+        <section id="mood-selector">
+            <h2>Comment tu te sens aujourd'hui ?</h2>
+            <div id="mood-buttons"></div>
+            <button id="surprise-btn">🎲 Surprise !</button>
+        </section>
+    
+        <section id="playlist-section" class="hidden">
+            <h2 id="playlist-title"></h2>
+    
+            <input type="text" id="search-input"
+            placeholder="🔍 Rechercher une chanson...">
+    
+            <ul id="playlist"></ul>
+        </section>
+    
+        <section id="custom-section">
+            <h2>Ajoute ta propre chanson 🎤</h2>
+    
+            <input type="text" id="song-input"
+            placeholder="Titre - Artiste">
+    
+            <button id="add-btn">Ajouter</button>
+    
+            <p id="feedback-msg"></p>
+        </section>
+    
+    </main>
+    
+    <footer id="footer">
+        <p>Tu as sélectionné
+        <span id="mood-count">0</span>
+        humeur(s) aujourd'hui.</p>
+    </footer>
+    
+    <script src="script.js"></script>
 </body>
 </html>
