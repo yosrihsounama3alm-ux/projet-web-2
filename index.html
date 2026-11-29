@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoodTunes 🎵</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header">
+<h1>🎵 MoodTunes</h1>
+<p id="subtitle">Dis-moi comment tu vas, je te fais une playlist !</p>
+</header>
+<main id="app">
+<section id="mood-selector">
+<h2>Comment tu te sens aujourd'hui ?</h2>
+<div id="mood-buttons">
+<!-- Les boutons seront ajoutés ici -->
+</div>
+</section>
+<section id="playlist-section" class="hidden">
+<h2 id="playlist-title"></h2>
+<ul id="playlist"></ul>
+</section>
+<section id="custom-section">
+<h2>Ajoute ta propre chanson 🎤</h2>
+<div id="add-song-form">
+
+🌟 TP JavaScript – Manipulation du DOM | L1 Informatique Année 2026-2027
+
+Durée : 3 heures | Documents autorisés : IA + cours Page [3]
+<input type="text" id="song-input" placeholder="Titre - Artiste">
+<button id="add-btn">Ajouter</button>
+</div>
+<p id="feedback-msg"></p>
+</section>
+</main>
+<footer id="footer">
+<p>Tu as sélectionné <span id="mood-count">0</span> humeur(s)
+aujourd'hui.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
