@@ -2,7 +2,7 @@
 
 
 // =====================================
-// EXERCICE 1 - Selection DOM
+// PARTER 1 - Selection DOM
 // =====================================
 
 let subtitle = document.getElementById("subtitle");
@@ -18,7 +18,7 @@ header.classList.add("animated");
 
 
 // =====================================
-// EXERCICE 2 - Mode Jour / Nuit
+// PARTER 2 - Mode Jour / Nuit
 // =====================================
 
 let themeBtn = document.getElementById("theme-btn");
@@ -37,7 +37,7 @@ themeBtn.addEventListener("click", function() {
 
 
 // =====================================
-// EXERCICE 3 - Les Humeurs
+// PARTER 3 - Les Humeurs
 // =====================================
 
 const moods = [
@@ -75,7 +75,7 @@ const moods = [
 
 
 // =====================================
-// EXERCICE 4 - Chargement music.json
+// PARTER 4 - Chargement music.json
 // =====================================
 
 let playlists = {};
@@ -109,7 +109,7 @@ async function loadMusic() {
 
 
 // =====================================
-// EXERCICE 5 - Récupération des éléments
+// PARTER 5 - Récupération des éléments
 // =====================================
 
 let moodButtons = document.getElementById("mood-buttons");
@@ -130,7 +130,7 @@ let currentPlaylistName = null;
 
 
 // =====================================
-// EXERCICE 6 - Afficher les chansons
+// PARTER 6 - Afficher les chansons
 // =====================================
 
 function displaySongs(songs) {
@@ -205,7 +205,7 @@ function displaySongs(songs) {
 
 
 // =====================================
-// EXERCICE 7 - Création des boutons Mood
+// PARTER 7 - Création des boutons Mood
 // =====================================
 
 moods.forEach(function(mood) {
@@ -292,17 +292,7 @@ moods.forEach(function(mood) {
 
 
 // =====================================
-// EXERCICE 8 - Ajouter une chanson
-// =====================================
-
-// Le formulaire est envoyé directement à upload.php.
-// Pas de fetch() et pas de preventDefault() ici.
-// PHP s'occupe de sauvegarder la chanson et de revenir
-// vers index.html.
-
-
-// =====================================
-// EXERCICE 9 - Rechercher une chanson
+// PARTER 8 - Rechercher une chanson
 // =====================================
 
 let searchInput = document.getElementById("search-input");
@@ -351,7 +341,7 @@ searchInput.addEventListener("input", function() {
 
 
 // =====================================
-// EXERCICE 10 - Humeur Surprise
+// PARTER 9 - Humeur Surprise
 // =====================================
 
 let surpriseBtn = document.getElementById("surprise-btn");
@@ -368,7 +358,7 @@ surpriseBtn.addEventListener("click", function() {
 
 
 // =====================================
-// EXERCICE 11 - Charger les données JSON
+// PARTER 10 - Charger les données JSON
 // =====================================
 
 loadMusic();
