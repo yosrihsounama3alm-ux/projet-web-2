@@ -1,4 +1,8 @@
 
+/* =====================================
+   GENERAL
+===================================== */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -18,6 +22,11 @@
     --radius: 18px;
 }
 
+
+/* =====================================
+   BODY
+===================================== */
+
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
     background: var(--background);
@@ -29,6 +38,9 @@ body {
 }
 
 
+/* =====================================
+   HEADER
+===================================== */
 
 header {
     max-width: 950px;
@@ -60,6 +72,10 @@ header p {
 }
 
 
+/* =====================================
+   THEME BUTTON
+===================================== */
+
 #theme-btn {
     background: white;
     color: var(--primary);
@@ -78,6 +94,9 @@ header p {
 }
 
 
+/* =====================================
+   MAIN APP - GRID
+===================================== */
 
 #app {
     max-width: 950px;
@@ -89,6 +108,9 @@ header p {
 }
 
 
+/* =====================================
+   SECTIONS
+===================================== */
 
 section {
     background: var(--surface);
@@ -97,6 +119,8 @@ section {
     box-shadow: var(--shadow);
 
     transition: background 0.3s, transform 0.3s;
+
+    min-width: 0;
 }
 
 section h2 {
@@ -105,20 +129,19 @@ section h2 {
     color: var(--primary);
 }
 
-
-
 #mood-selector {
     grid-column: 1 / -1;
 }
-
-
 
 #playlist-section,
 #custom-section {
     min-width: 0;
 }
 
-/* ===== 6. MOOD BUTTONS - GRID ===== */
+
+/* =====================================
+   MOOD BUTTONS - GRID
+===================================== */
 
 #mood-buttons {
     display: grid;
@@ -158,6 +181,9 @@ section h2 {
 }
 
 
+/* =====================================
+   GENERAL BUTTONS
+===================================== */
 
 button {
     font-family: inherit;
@@ -191,6 +217,9 @@ button {
 }
 
 
+/* =====================================
+   INPUTS
+===================================== */
 
 input {
     width: 100%;
@@ -219,22 +248,33 @@ input:focus {
 }
 
 
+/* =====================================
+   PLAYLIST
+===================================== */
 
 #playlist {
     list-style: none;
 
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
+
+    width: 100%;
+    min-width: 0;
 }
+
+/* Chaque chanson */
 
 #playlist li {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
 
-    padding: 13px 15px;
+    width: 100%;
+    min-width: 0;
+
+    padding: 15px;
 
     background: #F5F3FF;
     border: 1px solid #E9D5FF;
@@ -244,21 +284,42 @@ input:focus {
 }
 
 #playlist li:hover {
-    transform: translateX(5px);
+    transform: translateX(3px);
     background: #EDE9FE;
 }
 
+
+/* Nom de la chanson */
+
 #playlist li span {
-    flex: 1;
+    flex: 1 1 180px;
+    min-width: 0;
+
     overflow-wrap: anywhere;
+    word-break: break-word;
+
     font-size: 14px;
     font-weight: 600;
+    line-height: 1.6;
 }
 
 
+/* Lecteur MP3 */
+
+#playlist li audio {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+
+/* Bouton supprimer */
 
 #playlist li button {
     flex-shrink: 0;
+
     background: #FEE2E2;
     color: #DC2626;
 
@@ -278,6 +339,9 @@ input:focus {
 }
 
 
+/* =====================================
+   CUSTOM SECTION
+===================================== */
 
 #custom-section {
     display: flex;
@@ -296,6 +360,43 @@ input:focus {
 }
 
 
+/* =====================================
+   SELECT MOOD
+===================================== */
+
+#select_0 {
+    width: 100%;
+    padding: 13px 15px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 2px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-family: inherit;
+
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+}
+
+#select_0:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+}
+
+#select_0 option {
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
     max-width: 950px;
@@ -319,6 +420,9 @@ footer {
 }
 
 
+/* =====================================
+   ANIMATIONS
+===================================== */
 
 .animated {
     animation: apparition 1s ease;
@@ -353,19 +457,30 @@ footer {
 }
 
 
+/* =====================================
+   HIDDEN
+===================================== */
 
 .hidden {
     display: none;
 }
 
 
+/* =====================================
+   ACCESSIBILITY
+===================================== */
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+#select_0:focus-visible {
     outline: 3px solid var(--secondary);
     outline-offset: 4px;
 }
 
+
+/* =====================================
+   DARK MODE
+===================================== */
 
 .dark-mode {
     --background: #111827;
@@ -413,9 +528,19 @@ input:focus-visible {
     color: #C4B5FD;
 }
 
+.dark-mode #select_0 {
+    background: #374151;
+    color: white;
+    border-color: #4B5563;
+}
 
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
 
 @media (max-width: 768px) {
+
     body {
         padding: 15px;
     }
@@ -435,11 +560,16 @@ input:focus-visible {
     section {
         padding: 22px;
     }
+
 }
 
 
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
 
 @media (max-width: 480px) {
+
     body {
         padding: 10px;
     }
@@ -475,45 +605,16 @@ input:focus-visible {
     }
 
     #playlist li {
-        padding: 10px;
+        padding: 12px;
+        gap: 10px;
     }
-}
-#select_0 {
-    width: 100%;
-    padding: 13px 15px;
 
-    background: var(--surface);
-    color: var(--text);
+    #playlist li span {
+        flex-basis: 100%;
+    }
 
-    border: 2px solid var(--border);
-    border-radius: 10px;
+    #playlist li audio {
+        width: 100%;
+    }
 
-    font-size: 15px;
-    font-family: inherit;
-
-    cursor: pointer;
-    outline: none;
-    transition: 0.3s;
-}
-
-#select_0:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
-}
-
-#select_0 option {
-    background: var(--surface);
-    color: var(--text);
-    padding: 10px;
-}
-
-.dark-mode #select_0 {
-    background: #374151;
-    color: white;
-    border-color: #4B5563;
-}
-
-#select_0:focus-visible {
-    outline: 3px solid var(--secondary);
-    outline-offset: 4px;
 }

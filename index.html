@@ -34,9 +34,12 @@
             <h2>Ajoute ta propre chanson 🎤</h2>
     
             
-            <form action="upload.php" method="post">
+            <form id="upload-form" action="upload.php" method="post" enctype="multipart/form-data">
+
                 <input type="text" id="song-input" name="name" placeholder="Titre - Artiste">
-                <input type="file" name="music" accept=".mp3,audio/mpeg" required name="music">
+            
+                <input type="file" id="music-file" name="music" accept=".mp3,audio/mpeg" required>
+            
                 <select name="mod" id="select_0">
                     <option value="0">Joyeux 😄</option>
                     <option value="1">Mélancolique 😢</option>
@@ -44,7 +47,9 @@
                     <option value="3">Stressé 😤</option>
                     <option value="4">Amoureux 🥰</option>
                 </select>
-                <button id="add-btn">Ajouter</button>
+            
+                <button type="submit" id="add-btn">Ajouter</button>
+            
             </form>
     
             <p id="feedback-msg"></p>
