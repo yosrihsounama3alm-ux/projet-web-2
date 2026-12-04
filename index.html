@@ -33,10 +33,19 @@
         <section id="custom-section">
             <h2>Ajoute ta propre chanson 🎤</h2>
     
-            <input type="text" id="song-input"
-            placeholder="Titre - Artiste">
-    
-            <button id="add-btn">Ajouter</button>
+            
+            <form action="upload.php" method="post">
+                <input type="text" id="song-input" name="name" placeholder="Titre - Artiste">
+                <input type="file" name="music" accept=".mp3,audio/mpeg" required name="music">
+                <select name="mod" id="select_0">
+                    <option value="0">Joyeux 😄</option>
+                    <option value="1">Mélancolique 😢</option>
+                    <option value="2">Motivé 💪</option>
+                    <option value="3">Stressé 😤</option>
+                    <option value="4">Amoureux 🥰</option>
+                </select>
+                <button id="add-btn">Ajouter</button>
+            </form>
     
             <p id="feedback-msg"></p>
         </section>
