@@ -1,0 +1,2039 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explication détaillée du code PHP</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            padding: 25px;
+            line-height: 1.8;
+            color: #1f2937;
+        }
+
+        h1 {
+            text-align: center;
+            color: #7c3aed;
+        }
+
+        .intro {
+            text-align: center;
+            color: #555;
+        }
+
+        details {
+            background: white;
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #6d28d9;
+            font-size: 17px;
+        }
+
+        h3 {
+            color: #2563eb;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        h4 {
+            color: #dc2626;
+            margin-bottom: 5px;
+        }
+
+        p {
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .fr {
+            border-left: 4px solid #2563eb;
+        }
+
+        .ar {
+            border-right: 4px solid #16a34a;
+            direction: rtl;
+            text-align: right;
+        }
+
+        code {
+            direction: ltr;
+            display: inline-block;
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #9333ea;
+        }
+
+        .section-title {
+            font-size: 19px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Explication détaillée du code PHP</h1>
+
+<p class="intro">
+    Upload MP3 - Gestion des playlists - Fichier music.json
+</p>
+
+<!-- PARTIE 1 -->
+<details>
+<summary>Partie 1 - Vérification de la méthode HTTP</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 1</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if ($_SERVER["REQUEST_METHOD"] !== "POST")</code>
+<br><br>
+<strong>Explication :</strong>
+La variable superglobale $_SERVER contient des informations
+sur le serveur et la requête HTTP.
+<br>
+REQUEST_METHOD permet de connaître la méthode HTTP utilisée
+pour envoyer la requête.
+<br>
+L'opérateur !== vérifie que la valeur est différente de POST,
+en comparant également le type.
+<br>
+Cette condition vérifie donc que le formulaire a été envoyé
+avec la méthode POST.
+</p>
+
+<h3>Ligne 1 - Redirection</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>header("Location: index.html");</code>
+<br><br>
+<strong>Explication :</strong>
+La fonction header() permet d'envoyer un en-tête HTTP.
+Ici, elle redirige l'utilisateur vers la page index.html
+si la requête n'utilise pas POST.
+</p>
+
+<h3>Ligne 1 - Arrêt du programme</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>exit();</code>
+<br><br>
+<strong>Explication :</strong>
+La fonction exit() arrête immédiatement l'exécution du script PHP.
+Elle empêche donc l'exécution des instructions suivantes.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 1 - التثبت من نوع الطلب</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$_SERVER["REQUEST_METHOD"] !== "POST"</code>
+<br><br>
+<strong>الشرح:</strong>
+المتغير $_SERVER هو متغير خاص في PHP يعطينا معلومات
+على السيرفر والطلب اللي وصلو.
+<br>
+REQUEST_METHOD تعطينا نوع الطلب HTTP.
+<br>
+POST هي الطريقة اللي نستعملوها باش نبعثو البيانات من
+HTML Form إلى ملف PHP.
+<br>
+العلامة !== معناها مختلف تماماً، أي نقارنو القيمة والنوع.
+<br>
+الشرط هذا يتثبت إذا المستخدم بعث البيانات بطريقة غير POST.
+</p>
+
+<h3>السطر 1 - إعادة التوجيه</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>header("Location: index.html");</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة header() تبعث معلومات إلى المتصفح.
+هنا نستعملوها باش نرجعو المستخدم إلى الصفحة index.html
+إذا الطلب موش POST.
+</p>
+
+<h3>السطر 1 - إيقاف التنفيذ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>exit();</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة exit() توقف تنفيذ برنامج PHP مباشرة.
+يعني ما تخليش بقية التعليمات تتنفذ.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 2 -->
+<details>
+<summary>Partie 2 - Récupération des données du formulaire</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 2 - Récupération du nom</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$name = trim($_POST["name"] ?? "");</code>
+<br><br>
+<strong>Explication :</strong>
+$name est une variable qui contient le nom de la chanson
+saisi par l'utilisateur dans le formulaire HTML.
+<br>
+$_POST["name"] récupère la valeur du champ dont le name est "name".
+<br>
+L'opérateur ?? vérifie si la valeur existe.
+Si elle n'existe pas, il utilise une chaîne vide "".
+<br>
+La fonction trim() supprime les espaces au début et à la fin
+de la chaîne.
+<br>
+Exemple : " Hello " devient "Hello".
+</p>
+
+<h3>Ligne 3 - Récupération du Mood</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$mod = $_POST["mod"] ?? "";</code>
+<br><br>
+<strong>Explication :</strong>
+La variable $mod récupère le numéro du Mood sélectionné
+par l'utilisateur.
+<br>
+$_POST["mod"] récupère la valeur envoyée par le formulaire.
+<br>
+Si cette valeur n'existe pas, l'opérateur ?? donne une chaîne vide.
+<br>
+Cette valeur sera utilisée pour identifier la playlist
+correspondant au Mood choisi.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 2 - جلب اسم الأغنية</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$name = trim($_POST["name"] ?? "");</code>
+<br><br>
+<strong>الشرح:</strong>
+$name هو متغير نخزنو فيه اسم الأغنية اللي كتبها المستخدم.
+<br>
+$_POST["name"] تجيب القيمة اللي بعثها HTML Form،
+وبالتحديد الحقل اللي اسمو name.
+<br>
+العلامة ?? معناها إذا القيمة موش موجودة نستعملو
+قيمة افتراضية وهي نص فارغ "".
+<br>
+الدالة trim() تنحي المسافات الزايدة من بداية النص ونهايتو.
+<br>
+مثال: إذا المستخدم كتب " Hello " تولّي "Hello".
+</p>
+
+<h3>السطر 3 - جلب رقم الحالة المزاجية</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$mod = $_POST["mod"] ?? "";</code>
+<br><br>
+<strong>الشرح:</strong>
+$mod متغير نخزنو فيه رقم الـ Mood اللي اختارو المستخدم.
+<br>
+$_POST["mod"] تجيب القيمة المبعوثة من الفورم،
+والحقل هذا اسمو mod.
+<br>
+إذا القيمة موش موجودة، نستعملو نص فارغ كقيمة افتراضية.
+<br>
+باش نستعملو الرقم هذا بعد لتحديد الـ Playlist المناسبة.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 3 -->
+<details>
+<summary>Partie 3 - Validation des données</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 4 - Vérification des données</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if ($name === "" || !in_array($mod, ["0", "1", "2", "3", "4"], true))</code>
+<br><br>
+<strong>Explication :</strong>
+Cette condition vérifie deux choses.
+<br><br>
+1. <code>$name === ""</code> vérifie si le nom de la chanson est vide.
+<br>
+2. <code>in_array()</code> vérifie si la valeur de $mod existe
+dans le tableau contenant les valeurs 0, 1, 2, 3 et 4.
+<br>
+Le paramètre true demande une comparaison stricte.
+<br>
+Le symbole ! inverse le résultat de in_array().
+<br>
+L'opérateur || signifie OU.
+Donc, si le nom est vide OU si le Mood est invalide,
+la condition devient vraie.
+</p>
+
+<h3>Ligne 4 - Arrêt en cas d'erreur</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Données invalides !");</code>
+<br><br>
+<strong>Explication :</strong>
+La fonction die() affiche le message d'erreur
+puis arrête immédiatement le programme.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 4 - التثبت من صحة البيانات</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if ($name === "" || !in_array($mod, ["0", "1", "2", "3", "4"], true))</code>
+<br><br>
+<strong>الشرح:</strong>
+الشرط هذا يعمل زوز عمليات تثبت.
+<br><br>
+1. <code>$name === ""</code>
+نتثبتو إذا اسم الأغنية فارغ.
+<br>
+2. <code>in_array()</code>
+تتثبت إذا قيمة $mod موجودة في الجدول اللي فيه
+0 و1 و2 و3 و4.
+<br>
+القيمة true في آخر الدالة معناها مقارنة صارمة،
+يعني نقارنو القيمة والنوع.
+<br>
+العلامة ! تعكس نتيجة الدالة.
+<br>
+العلامة || معناها أو.
+يعني إذا الاسم فارغ أو رقم الـ Mood غير صحيح،
+الشرط يتحقق.
+</p>
+
+<h3>السطر 4 - إيقاف البرنامج عند وجود خطأ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Données invalides !");</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة die() تعرض رسالة الخطأ وبعد توقف تنفيذ البرنامج مباشرة.
+يعني ما عادش يكمل بقية الكود.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 4 -->
+<details>
+<summary>Partie 4 - Vérification du fichier envoyé</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 5 - Vérification de l'existence du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>!isset($_FILES["music"])</code>
+<br><br>
+<strong>Explication :</strong>
+$_FILES est une variable superglobale utilisée par PHP
+pour récupérer les informations des fichiers envoyés
+depuis un formulaire HTML.
+<br>
+music correspond à l'attribut name du champ input type="file".
+<br>
+isset() vérifie si cette information existe.
+Le symbole ! signifie NON.
+</p>
+
+<h3>Ligne 5 - Vérification de l'erreur d'upload</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$_FILES["music"]["error"] !== UPLOAD_ERR_OK</code>
+<br><br>
+<strong>Explication :</strong>
+La propriété error contient le code de résultat
+de l'opération d'envoi du fichier.
+<br>
+UPLOAD_ERR_OK signifie que le téléchargement
+s'est déroulé correctement.
+<br>
+Si le code est différent de cette constante,
+une erreur s'est produite.
+</p>
+
+<h3>Ligne 5 - Message d'erreur</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Erreur lors de l'upload du fichier !");</code>
+<br><br>
+<strong>Explication :</strong>
+Si le fichier n'existe pas ou si son envoi a échoué,
+le programme affiche ce message et s'arrête.
+</p>
+
+<h3>Ligne 6 - Stockage des informations</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$file = $_FILES["music"];</code>
+<br><br>
+<strong>Explication :</strong>
+On copie toutes les informations du fichier envoyé
+dans la variable $file.
+<br>
+Cette variable contient notamment le nom, la taille,
+le type MIME, le chemin temporaire et le code d'erreur.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 5 - التثبت من وجود الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>!isset($_FILES["music"])</code>
+<br><br>
+<strong>الشرح:</strong>
+$_FILES متغير خاص في PHP نستعملوه باش نستقبلو معلومات
+الملفات اللي المستخدم بعثهم من HTML Form.
+<br>
+music هو اسم الحقل الموجود في HTML داخل input type="file".
+<br>
+الدالة isset() تتثبت إذا المعلومة موجودة.
+والعلامة ! معناها لا، يعني القيمة موش موجودة.
+</p>
+
+<h3>السطر 5 - التثبت من نجاح رفع الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$_FILES["music"]["error"] !== UPLOAD_ERR_OK</code>
+<br><br>
+<strong>الشرح:</strong>
+error تعطينا كود يعبّر على نتيجة عملية رفع الملف.
+<br>
+UPLOAD_ERR_OK معناها عملية الرفع تمت بنجاح.
+<br>
+إذا الكود مختلف على UPLOAD_ERR_OK، معناها صارت مشكلة
+أثناء رفع الملف.
+</p>
+
+<h3>السطر 5 - رسالة الخطأ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Erreur lors de l'upload du fichier !");</code>
+<br><br>
+<strong>الشرح:</strong>
+إذا الملف موش موجود أو عملية الرفع فشلت،
+نعرضو رسالة خطأ ونوقفو البرنامج.
+</p>
+
+<h3>السطر 6 - تخزين معلومات الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$file = $_FILES["music"];</code>
+<br><br>
+<strong>الشرح:</strong>
+ننسخو معلومات الملف الكل داخل المتغير $file.
+<br>
+المعلومات هاذي تشمل اسم الملف، الحجم، النوع، المسار المؤقت
+وكود الخطأ.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 5 -->
+<details>
+<summary>Partie 5 - Vérification de la taille et de l'extension</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 7 - Limitation de la taille</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if ($file["size"] > 15 * 1024 * 1024)</code>
+<br><br>
+<strong>Explication :</strong>
+$file["size"] représente la taille du fichier en octets.
+<br>
+1024 octets correspondent à 1 Ko.
+1024 Ko correspondent à 1 Mo.
+<br>
+Donc 15 * 1024 * 1024 représente 15 Mo.
+<br>
+Le programme refuse les fichiers dont la taille dépasse 15 Mo.
+</p>
+
+<h3>Ligne 7 - Message d'erreur</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Le fichier est trop volumineux !");</code>
+<br><br>
+<strong>Explication :</strong>
+Si le fichier dépasse la limite autorisée,
+le programme affiche un message et s'arrête.
+</p>
+
+<h3>Ligne 8 - Récupération de l'extension</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$extension = strtolower(pathinfo($file["name"], PATHINFO_EXTENSION));</code>
+<br><br>
+<strong>Explication :</strong>
+pathinfo() permet d'obtenir des informations sur un chemin ou un nom de fichier.
+<br>
+PATHINFO_EXTENSION récupère uniquement l'extension.
+<br>
+strtolower() transforme les lettres majuscules en minuscules.
+<br>
+Exemple : chanson.MP3 devient mp3.
+</p>
+
+<h3>Ligne 9 - Vérification de l'extension</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if ($extension !== "mp3")</code>
+<br><br>
+<strong>Explication :</strong>
+On vérifie que l'extension du fichier est exactement mp3.
+<br>
+Si l'extension est différente, le fichier est refusé.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 7 - تحديد حجم الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if ($file["size"] > 15 * 1024 * 1024)</code>
+<br><br>
+<strong>الشرح:</strong>
+$file["size"] تعطينا حجم الملف بالـ Bytes.
+<br>
+1024 Bytes تساوي 1 KB.
+و1024 KB تساوي 1 MB.
+<br>
+لهذا 15 * 1024 * 1024 معناها 15 MB.
+<br>
+الشرط يتثبت إذا حجم الملف أكبر من 15 MB.
+</p>
+
+<h3>السطر 7 - رسالة الخطأ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Le fichier est trop volumineux !");</code>
+<br><br>
+<strong>الشرح:</strong>
+إذا حجم الملف يفوت 15 MB، نعرضو رسالة تقول إن الملف كبير
+ونوقفو تنفيذ البرنامج.
+</p>
+
+<h3>السطر 8 - استخراج امتداد الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$extension = strtolower(pathinfo($file["name"], PATHINFO_EXTENSION));</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة pathinfo() تعطينا معلومات على اسم الملف أو المسار.
+<br>
+PATHINFO_EXTENSION تستخرج امتداد الملف فقط.
+<br>
+الدالة strtolower() تحوّل الحروف الكبيرة إلى حروف صغيرة.
+<br>
+مثال: chanson.MP3 تولّي mp3.
+</p>
+
+<h3>السطر 9 - التثبت من الامتداد</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if ($extension !== "mp3")</code>
+<br><br>
+<strong>الشرح:</strong>
+نتثبتو إذا امتداد الملف هو mp3 بالضبط.
+<br>
+إذا الامتداد مختلف، نرفضو الملف.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 6 -->
+<details>
+<summary>Partie 6 - Vérification du type MIME</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 10 - Création de finfo</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$finfo = new finfo(FILEINFO_MIME_TYPE);</code>
+<br><br>
+<strong>Explication :</strong>
+finfo est une classe PHP permettant d'identifier
+le type réel d'un fichier.
+<br>
+FILEINFO_MIME_TYPE indique que nous voulons récupérer
+le type MIME du fichier.
+<br>
+On crée donc un objet finfo pour analyser le fichier.
+</p>
+
+<h3>Ligne 11 - Récupération du type MIME</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$mime = $finfo->file($file["tmp_name"]);</code>
+<br><br>
+<strong>Explication :</strong>
+La méthode file() analyse le fichier et retourne son type MIME.
+<br>
+tmp_name représente le chemin temporaire attribué
+au fichier pendant l'upload.
+<br>
+L'opérateur -> permet d'appeler une méthode d'un objet PHP.
+</p>
+
+<h3>Ligne 12 - Vérification du type audio</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if (!in_array($mime, ["audio/mpeg", "audio/mp3"], true))</code>
+<br><br>
+<strong>Explication :</strong>
+in_array() vérifie si le type MIME obtenu existe
+dans le tableau des types autorisés.
+<br>
+Les types acceptés sont audio/mpeg et audio/mp3.
+<br>
+Le symbole ! inverse le résultat.
+Si le type n'est pas autorisé, le fichier est refusé.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 10 - إنشاء كائن finfo</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$finfo = new finfo(FILEINFO_MIME_TYPE);</code>
+<br><br>
+<strong>الشرح:</strong>
+finfo هي Class موجودة في PHP تستعمل لتحليل الملفات
+ومعرفة النوع الحقيقي متاعها.
+<br>
+FILEINFO_MIME_TYPE معناها نحبّو نعرفو نوع MIME للملف.
+<br>
+new تستعمل لإنشاء Object جديد من Class finfo.
+</p>
+
+<h3>السطر 11 - استخراج نوع الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$mime = $finfo->file($file["tmp_name"]);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة file() تحلل الملف وترجّع نوع MIME متاعو.
+<br>
+tmp_name هو المسار المؤقت اللي PHP تخزّن فيه الملف
+وقت عملية الرفع.
+<br>
+العلامة -> نستعملوها باش نستدعيو Method من Object في PHP.
+</p>
+
+<h3>السطر 12 - التثبت من نوع الصوت</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if (!in_array($mime, ["audio/mpeg", "audio/mp3"], true))</code>
+<br><br>
+<strong>الشرح:</strong>
+in_array() تتثبت إذا نوع الملف موجود في قائمة الأنواع المقبولة.
+<br>
+الأنواع المقبولة هنا هي audio/mpeg و audio/mp3.
+<br>
+العلامة ! تعكس النتيجة.
+إذا النوع موش موجود في القائمة، نرفضو الملف.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 7 -->
+<details>
+<summary>Partie 7 - Sélection de la playlist</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 13 - Tableau des moods</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$moods = ["Bangers & Summer Hits", "Slow & Chill Vibes", "Workout Power Mix", "Zen & Lofi Beats", "Love Songs Forever"];</code>
+<br><br>
+<strong>Explication :</strong>
+On crée un tableau nommé $moods.
+<br>
+Ce tableau contient les cinq noms des playlists disponibles
+dans l'application MoodTunes.
+<br>
+Chaque élément possède un indice qui commence à zéro.
+<br>
+Indice 0 : Bangers & Summer Hits.
+<br>
+Indice 1 : Slow & Chill Vibes.
+<br>
+Indice 2 : Workout Power Mix.
+<br>
+Indice 3 : Zen & Lofi Beats.
+<br>
+Indice 4 : Love Songs Forever.
+</p>
+
+<h3>Ligne 14 - Choix de la playlist</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$playlist = $moods[(int)$mod];</code>
+<br><br>
+<strong>Explication :</strong>
+On utilise la valeur de $mod pour accéder à un élément
+du tableau $moods.
+<br>
+(int) convertit la valeur en entier.
+<br>
+Le résultat est stocké dans la variable $playlist.
+<br>
+Exemple : si $mod vaut "2", la playlist sélectionnée
+sera Workout Power Mix.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 13 - إنشاء جدول الحالات المزاجية</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$moods = [...];</code>
+<br><br>
+<strong>الشرح:</strong>
+نعملو Array اسمها $moods.
+<br>
+الجدول هذا فيه أسماء الـ Playlists الخمسة الموجودين
+في تطبيق MoodTunes.
+<br>
+كل عنصر عندو Index يبدأ من الصفر:
+<br>
+0 : Bangers & Summer Hits.
+<br>
+1 : Slow & Chill Vibes.
+<br>
+2 : Workout Power Mix.
+<br>
+3 : Zen & Lofi Beats.
+<br>
+4 : Love Songs Forever.
+</p>
+
+<h3>السطر 14 - اختيار Playlist</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$playlist = $moods[(int)$mod];</code>
+<br><br>
+<strong>الشرح:</strong>
+نستعملو رقم الـ Mood باش نختارو عنصر من جدول $moods.
+<br>
+(int) تحوّل القيمة إلى عدد صحيح Integer.
+<br>
+بعد نخزنو اسم الـ Playlist المختارة في المتغير $playlist.
+<br>
+مثال: إذا $mod تساوي "2"، نتحصلو على
+Workout Power Mix.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 8 -->
+<details>
+<summary>Partie 8 - Création du dossier music</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 15 - Définition du dossier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$musicFolder = __DIR__ . "/music/";</code>
+<br><br>
+<strong>Explication :</strong>
+__DIR__ est une constante magique PHP qui retourne
+le chemin du dossier contenant le script actuel.
+<br>
+L'opérateur . permet de concaténer deux chaînes.
+<br>
+On ajoute /music/ pour obtenir le chemin complet
+du dossier qui contiendra les fichiers audio.
+</p>
+
+<h3>Ligne 16 - Vérification et création du dossier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if (!is_dir($musicFolder)) { mkdir($musicFolder, 0755, true); }</code>
+<br><br>
+<strong>Explication :</strong>
+is_dir() vérifie si le dossier existe.
+<br>
+Le symbole ! signifie que la condition est vraie
+si le dossier n'existe pas.
+<br>
+mkdir() crée le dossier.
+<br>
+0755 représente les permissions du dossier.
+<br>
+Le paramètre true autorise la création des dossiers parents
+si cela est nécessaire.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 15 - تحديد مسار المجلد</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$musicFolder = __DIR__ . "/music/";</code>
+<br><br>
+<strong>الشرح:</strong>
+__DIR__ ثابتة خاصة في PHP تعطينا المسار الكامل للمجلد
+اللي موجود فيه ملف PHP الحالي.
+<br>
+النقطة . تستعمل لربط النصوص ببعضها.
+<br>
+نزيدو /music/ باش نتحصلو على المسار الكامل للمجلد
+اللي باش نخزنو فيه ملفات MP3.
+</p>
+
+<h3>السطر 16 - التثبت من وجود المجلد وإنشاؤه</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if (!is_dir($musicFolder)) { mkdir($musicFolder, 0755, true); }</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة is_dir() تتثبت إذا المجلد موجود.
+<br>
+العلامة ! معناها إذا المجلد موش موجود.
+<br>
+الدالة mkdir() تنشئ مجلد جديد.
+<br>
+0755 تمثل Permissions متاع المجلد.
+<br>
+القيمة true تسمح بإنشاء المجلدات الأب إذا يلزم.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 9 -->
+<details>
+<summary>Partie 9 - Génération et déplacement du fichier</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 17 - Génération d'un nom unique</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$fileName = bin2hex(random_bytes(16)) . ".mp3";</code>
+<br><br>
+<strong>Explication :</strong>
+random_bytes(16) génère 16 octets aléatoires.
+<br>
+bin2hex() transforme ces octets en caractères hexadécimaux.
+<br>
+On ajoute l'extension .mp3 à la fin.
+<br>
+Cela permet de créer un nom de fichier difficile à deviner
+et de réduire les risques de collision entre les noms.
+</p>
+
+<h3>Ligne 18 - Création du chemin complet</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$filePath = $musicFolder . $fileName;</code>
+<br><br>
+<strong>Explication :</strong>
+On concatène le chemin du dossier music avec le nom du fichier.
+<br>
+La variable $filePath contient donc le chemin complet
+où le fichier sera enregistré.
+</p>
+
+<h3>Ligne 19 - Déplacement du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if (!move_uploaded_file($file["tmp_name"], $filePath))</code>
+<br><br>
+<strong>Explication :</strong>
+move_uploaded_file() déplace un fichier temporaire
+vers sa destination finale.
+<br>
+Le premier paramètre représente le chemin temporaire.
+Le deuxième représente le chemin de destination.
+<br>
+Si le déplacement échoue, la condition devient vraie.
+</p>
+
+<h3>Ligne 19 - Message d'erreur</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Impossible d'enregistrer le fichier !");</code>
+<br><br>
+<strong>Explication :</strong>
+Si le déplacement échoue, le programme affiche un message
+et arrête son exécution.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 17 - إنشاء اسم عشوائي للملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$fileName = bin2hex(random_bytes(16)) . ".mp3";</code>
+<br><br>
+<strong>الشرح:</strong>
+random_bytes(16) تولّد 16 Bytes عشوائية.
+<br>
+bin2hex() تحوّل البيانات العشوائية إلى حروف وأرقام بالنظام
+Hexadecimal.
+<br>
+بعد نزيدو .mp3 في آخر الاسم.
+<br>
+الهدف هو إنشاء اسم مختلف وصعيب التخمين،
+باش نقللو احتمال تكرار أسماء الملفات.
+</p>
+
+<h3>السطر 18 - إنشاء المسار الكامل</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$filePath = $musicFolder . $fileName;</code>
+<br><br>
+<strong>الشرح:</strong>
+نربطو مسار مجلد music مع اسم الملف الجديد.
+<br>
+المتغير $filePath فيه المسار الكامل وين باش يتحفظ الملف.
+</p>
+
+<h3>السطر 19 - نقل الملف إلى المجلد</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>move_uploaded_file($file["tmp_name"], $filePath)</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة move_uploaded_file() تنقل الملف من المكان المؤقت
+إلى المكان النهائي.
+<br>
+المعامل الأول هو المسار المؤقت للملف.
+والمعامل الثاني هو المسار اللي باش يتحفظ فيه.
+<br>
+إذا عملية النقل تفشل، الشرط يتحقق.
+</p>
+
+<h3>السطر 19 - رسالة الخطأ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Impossible d'enregistrer le fichier !");</code>
+<br><br>
+<strong>الشرح:</strong>
+إذا الملف ما تنقلش بنجاح، نعرضو رسالة خطأ ونوقفو البرنامج.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 10 -->
+<details>
+<summary>Partie 10 - Vérification du fichier JSON</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 20 - Chemin du fichier JSON</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$jsonFile = __DIR__ . "/music.json";</code>
+<br><br>
+<strong>Explication :</strong>
+On construit le chemin complet du fichier music.json.
+<br>
+__DIR__ représente le dossier du script PHP.
+<br>
+Le résultat est stocké dans $jsonFile.
+</p>
+
+<h3>Ligne 21 - Vérification de l'existence</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if (!file_exists($jsonFile))</code>
+<br><br>
+<strong>Explication :</strong>
+file_exists() vérifie si le fichier music.json existe.
+<br>
+Le symbole ! inverse le résultat.
+Si le fichier n'existe pas, le programme exécute le bloc.
+</p>
+
+<h3>Ligne 22 - Suppression du fichier MP3</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>Explication :</strong>
+unlink() supprime un fichier.
+<br>
+Ici, on supprime le MP3 déjà déplacé, car le fichier JSON
+nécessaire pour enregistrer les informations est introuvable.
+<br>
+Cela évite de conserver un fichier audio qui ne sera pas
+ajouté à une playlist.
+</p>
+
+<h3>Ligne 23 - Arrêt du programme</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Le fichier music.json est introuvable !");</code>
+<br><br>
+<strong>Explication :</strong>
+On affiche un message d'erreur puis on arrête le script.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 20 - تحديد مسار ملف JSON</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$jsonFile = __DIR__ . "/music.json";</code>
+<br><br>
+<strong>الشرح:</strong>
+نحددو المسار الكامل لملف music.json.
+<br>
+__DIR__ تعطينا مسار المجلد اللي موجود فيه ملف PHP.
+<br>
+ونزيدولو اسم music.json ونخزنو النتيجة في $jsonFile.
+</p>
+
+<h3>السطر 21 - التثبت من وجود الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if (!file_exists($jsonFile))</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة file_exists() تتثبت إذا ملف music.json موجود.
+<br>
+العلامة ! تعكس النتيجة.
+يعني إذا الملف موش موجود، ندخلو للشرط.
+</p>
+
+<h3>السطر 22 - حذف ملف MP3</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة unlink() تحذف ملف من الجهاز.
+<br>
+هنا نحذفو ملف MP3 اللي نقلناه قبل، خاطر ملف JSON
+اللي نحتاجوه لحفظ معلومات الأغنية موش موجود.
+<br>
+هكّا نتجنبو بقاء ملف صوتي ما تسجّلش في أي Playlist.
+</p>
+
+<h3>السطر 23 - إيقاف البرنامج</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Le fichier music.json est introuvable !");</code>
+<br><br>
+<strong>الشرح:</strong>
+نعرضو رسالة خطأ وبعد نوقفو تنفيذ البرنامج.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 11 -->
+<details>
+<summary>Partie 11 - Ouverture et verrouillage du fichier JSON</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 24 - Ouverture du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$handle = fopen($jsonFile, "c+");</code>
+<br><br>
+<strong>Explication :</strong>
+fopen() ouvre un fichier et retourne une ressource
+permettant de travailler avec ce fichier.
+<br>
+Le mode c+ permet d'ouvrir le fichier en lecture et en écriture.
+S'il n'existe pas, PHP peut le créer.
+<br>
+La ressource retournée est stockée dans $handle.
+</p>
+
+<h3>Ligne 25 - Vérification de l'ouverture</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if (!$handle)</code>
+<br><br>
+<strong>Explication :</strong>
+On vérifie si fopen() a réussi.
+Si l'ouverture échoue, $handle vaut false.
+</p>
+
+<h3>Ligne 26 - Suppression du MP3</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>Explication :</strong>
+On supprime le fichier MP3 déjà enregistré,
+car on ne peut pas ouvrir music.json pour sauvegarder ses informations.
+</p>
+
+<h3>Ligne 27 - Arrêt du programme</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Impossible d'ouvrir music.json !");</code>
+<br><br>
+<strong>Explication :</strong>
+On affiche un message d'erreur et on arrête le script.
+</p>
+
+<h3>Ligne 29 - Verrouillage du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if (!flock($handle, LOCK_EX))</code>
+<br><br>
+<strong>Explication :</strong>
+flock() permet de verrouiller un fichier pendant une opération.
+<br>
+LOCK_EX demande un verrou exclusif.
+<br>
+Cela évite que plusieurs processus modifient le fichier
+en même temps.
+</p>
+
+<h3>Ligne 30 - Fermeture du fichier en cas d'erreur</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>fclose($handle);</code>
+<br><br>
+<strong>Explication :</strong>
+fclose() ferme le fichier ouvert par fopen().
+On libère ainsi la ressource.
+</p>
+
+<h3>Ligne 31 - Suppression du MP3</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>Explication :</strong>
+On supprime le MP3 si le verrouillage du fichier JSON échoue,
+car on ne peut pas continuer l'enregistrement correctement.
+</p>
+
+<h3>Ligne 32 - Message d'erreur</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Impossible de verrouiller music.json !");</code>
+<br><br>
+<strong>Explication :</strong>
+On affiche le message d'erreur et on arrête le programme.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 24 - فتح ملف JSON</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$handle = fopen($jsonFile, "c+");</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة fopen() تفتح ملف وترجع Resource نستعملوه
+باش نتعاملو مع الملف.
+<br>
+الوضعية c+ تسمح بالقراءة والكتابة.
+وإذا الملف موش موجود، PHP تنجم تنشئه.
+<br>
+نخزنو النتيجة في المتغير $handle.
+</p>
+
+<h3>السطر 25 - التثبت من نجاح الفتح</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if (!$handle)</code>
+<br><br>
+<strong>الشرح:</strong>
+نتثبتو إذا fopen() نجحت في فتح الملف.
+<br>
+إذا العملية فشلت، $handle تكون false.
+</p>
+
+<h3>السطر 26 - حذف ملف MP3</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>الشرح:</strong>
+نحذفو ملف MP3 اللي تسجّل قبل، خاطر ما نجموش نفتحوا
+music.json باش نحفظو معلومات الأغنية.
+</p>
+
+<h3>السطر 27 - إيقاف البرنامج</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Impossible d'ouvrir music.json !");</code>
+<br><br>
+<strong>الشرح:</strong>
+نعرضو رسالة الخطأ ونوقفو البرنامج.
+</p>
+
+<h3>السطر 29 - قفل ملف JSON</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if (!flock($handle, LOCK_EX))</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة flock() تستعمل لقفل ملف أثناء عملية معينة.
+<br>
+LOCK_EX معناها قفل حصري.
+<br>
+الهدف هو منع أكثر من عملية من تعديل نفس الملف
+في نفس الوقت.
+</p>
+
+<h3>السطر 30 - غلق الملف عند الخطأ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>fclose($handle);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة fclose() تسكر الملف اللي فتحناه باستعمال fopen().
+وهكّا نحررو المورد اللي كنا نستعملو فيه.
+</p>
+
+<h3>السطر 31 - حذف ملف MP3</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>الشرح:</strong>
+إذا عملية قفل ملف JSON فشلت، نحذفو ملف MP3
+خاطر ما عادش ننجمو نكملو عملية التسجيل بطريقة صحيحة.
+</p>
+
+<h3>السطر 32 - رسالة الخطأ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Impossible de verrouiller music.json !");</code>
+<br><br>
+<strong>الشرح:</strong>
+نعرضو رسالة الخطأ ونوقفو تنفيذ البرنامج.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 12 -->
+<details>
+<summary>Partie 12 - Lecture et décodage du JSON</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 34 - Lecture du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$content = stream_get_contents($handle);</code>
+<br><br>
+<strong>Explication :</strong>
+stream_get_contents() lit le contenu restant d'un flux.
+<br>
+Ici, elle récupère le contenu de music.json
+à partir de la position actuelle du curseur.
+<br>
+Le résultat est stocké dans $content.
+</p>
+
+<h3>Ligne 35 - Conversion du JSON</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$playlists = json_decode($content, true);</code>
+<br><br>
+<strong>Explication :</strong>
+json_decode() transforme une chaîne JSON en données PHP.
+<br>
+Le deuxième paramètre true demande de convertir
+les objets JSON en tableaux associatifs PHP.
+<br>
+Les données deviennent donc manipulables avec PHP.
+</p>
+
+<h3>Ligne 36 - Vérification du résultat</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if (!is_array($playlists))</code>
+<br><br>
+<strong>Explication :</strong>
+is_array() vérifie si la variable est un tableau.
+<br>
+Si le JSON est invalide ou ne donne pas un tableau,
+la condition devient vraie.
+</p>
+
+<h3>Ligne 37 - Déverrouillage du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>flock($handle, LOCK_UN);</code>
+<br><br>
+<strong>Explication :</strong>
+LOCK_UN libère le verrou posé sur le fichier.
+Cela permet à d'autres processus d'y accéder.
+</p>
+
+<h3>Ligne 38 - Fermeture du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>fclose($handle);</code>
+<br><br>
+<strong>Explication :</strong>
+On ferme le fichier après l'échec de validation.
+</p>
+
+<h3>Ligne 39 - Suppression du MP3</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>Explication :</strong>
+On supprime le fichier audio parce que les données JSON
+ne peuvent pas être utilisées correctement.
+</p>
+
+<h3>Ligne 40 - Arrêt avec message</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Le contenu de music.json est invalide !");</code>
+<br><br>
+<strong>Explication :</strong>
+Le script affiche une erreur et s'arrête.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 34 - قراءة محتوى الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$content = stream_get_contents($handle);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة stream_get_contents() تقرأ المحتوى الموجود
+في الملف انطلاقاً من المكان الحالي للمؤشر.
+<br>
+هنا نقراو محتوى music.json ونخزنوه في $content.
+</p>
+
+<h3>السطر 35 - تحويل بيانات JSON</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$playlists = json_decode($content, true);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة json_decode() تحوّل النص المكتوب بصيغة JSON
+إلى بيانات PHP.
+<br>
+القيمة true معناها نحولو Objects الموجودة في JSON
+إلى Associative Arrays في PHP.
+<br>
+وهكّا ننجمو نتعاملو مع البيانات ونبدلو فيها.
+</p>
+
+<h3>السطر 36 - التثبت من النتيجة</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if (!is_array($playlists))</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة is_array() تتثبت إذا المتغير Array.
+<br>
+إذا محتوى JSON موش صحيح أو النتيجة موش Array،
+الشرط يتحقق.
+</p>
+
+<h3>السطر 37 - فك القفل</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>flock($handle, LOCK_UN);</code>
+<br><br>
+<strong>الشرح:</strong>
+LOCK_UN تستعمل باش ننحّيو القفل اللي عملناه على الملف.
+<br>
+وهكّا نسمحو لعمليات أخرى بالوصول للملف.
+</p>
+
+<h3>السطر 38 - غلق الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>fclose($handle);</code>
+<br><br>
+<strong>الشرح:</strong>
+نسكرو الملف بعد ما نتثبتو اللي البيانات غير صحيحة.
+</p>
+
+<h3>السطر 39 - حذف ملف MP3</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>الشرح:</strong>
+نحذفو ملف الصوت خاطر بيانات JSON ما نجموش نستعملوها
+بطريقة صحيحة.
+</p>
+
+<h3>السطر 40 - إيقاف البرنامج</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Le contenu de music.json est invalide !");</code>
+<br><br>
+<strong>الشرح:</strong>
+نعرضو رسالة خطأ ونوقفو تنفيذ البرنامج.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 13 -->
+<details>
+<summary>Partie 13 - Préparation de la playlist et de la chanson</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 42 - Vérification de la playlist</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if (!isset($playlists[$playlist]) || !is_array($playlists[$playlist]))</code>
+<br><br>
+<strong>Explication :</strong>
+On vérifie si la playlist sélectionnée existe dans le tableau.
+<br>
+isset() vérifie l'existence de la clé.
+<br>
+is_array() vérifie que sa valeur est bien un tableau.
+<br>
+L'opérateur || signifie OU.
+Si la playlist n'existe pas ou si elle n'est pas un tableau,
+on initialise une liste vide.
+</p>
+
+<h3>Ligne 42 - Initialisation de la playlist</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$playlists[$playlist] = [];</code>
+<br><br>
+<strong>Explication :</strong>
+On crée un tableau vide pour la playlist sélectionnée.
+<br>
+Cela permet d'ajouter une chanson même si la playlist
+n'existait pas encore dans le fichier JSON.
+</p>
+
+<h3>Ligne 43 - Création de la chanson</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$song = ["name" => $name, "file" => "music/" . $fileName];</code>
+<br><br>
+<strong>Explication :</strong>
+On crée un tableau associatif contenant deux informations.
+<br>
+name contient le titre saisi par l'utilisateur.
+<br>
+file contient le chemin relatif du fichier MP3.
+<br>
+L'opérateur => associe une clé à une valeur.
+</p>
+
+<h3>Ligne 44 - Ajout de la chanson</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$playlists[$playlist][] = $song;</code>
+<br><br>
+<strong>Explication :</strong>
+On accède à la playlist sélectionnée.
+<br>
+Les crochets vides [] ajoutent un nouvel élément
+à la fin du tableau.
+<br>
+La chanson $song est donc ajoutée à la playlist.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 42 - التثبت من وجود Playlist</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if (!isset($playlists[$playlist]) || !is_array($playlists[$playlist]))</code>
+<br><br>
+<strong>الشرح:</strong>
+نتثبتو إذا الـ Playlist اللي اختارها المستخدم موجودة في Array.
+<br>
+isset() تتثبت إذا المفتاح موجود.
+<br>
+is_array() تتثبت إذا القيمة الموجودة هي Array.
+<br>
+العلامة || معناها أو.
+إذا الـ Playlist موش موجودة أو القيمة متاعها موش Array،
+ندخلو للشرط.
+</p>
+
+<h3>السطر 42 - إنشاء Playlist فارغة</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$playlists[$playlist] = [];</code>
+<br><br>
+<strong>الشرح:</strong>
+نعملو Array فارغة للـ Playlist المختارة.
+<br>
+هكّا ننجمو نزيدو أغنية جديدة حتى إذا الـ Playlist
+ما كانتش موجودة قبل في ملف JSON.
+</p>
+
+<h3>السطر 43 - إنشاء معلومات الأغنية</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$song = ["name" => $name, "file" => "music/" . $fileName];</code>
+<br><br>
+<strong>الشرح:</strong>
+نعملو Array اسمها $song فيها زوز معلومات.
+<br>
+name فيها اسم الأغنية اللي كتبها المستخدم.
+<br>
+file فيها المسار النسبي لملف MP3.
+<br>
+العلامة => تربط كل مفتاح بالقيمة متاعو.
+</p>
+
+<h3>السطر 44 - إضافة الأغنية إلى Playlist</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$playlists[$playlist][] = $song;</code>
+<br><br>
+<strong>الشرح:</strong>
+نوصلو للـ Playlist اللي اختارها المستخدم.
+<br>
+الأقواس الفارغة [] معناها نزيدو عنصر جديد في آخر Array.
+<br>
+هكّا نضيفو معلومات الأغنية $song إلى Playlist.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 14 -->
+<details>
+<summary>Partie 14 - Conversion et enregistrement du JSON</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 45 - Conversion en JSON</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$newContent = json_encode($playlists, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);</code>
+<br><br>
+<strong>Explication :</strong>
+json_encode() transforme les données PHP en chaîne JSON.
+<br>
+JSON_PRETTY_PRINT organise le résultat avec des retours à la ligne
+et une indentation pour faciliter la lecture.
+<br>
+JSON_UNESCAPED_UNICODE conserve les caractères Unicode
+sans les convertir en séquences spéciales.
+<br>
+Le symbole | combine les deux options.
+</p>
+
+<h3>Ligne 46 - Retour au début du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>rewind($handle);</code>
+<br><br>
+<strong>Explication :</strong>
+rewind() replace le curseur du fichier au début.
+<br>
+On prépare ainsi le fichier pour écrire le nouveau contenu
+à partir de la première position.
+</p>
+
+<h3>Ligne 47 - Suppression de l'ancien contenu</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>ftruncate($handle, 0);</code>
+<br><br>
+<strong>Explication :</strong>
+ftruncate() modifie la taille du fichier.
+<br>
+La valeur 0 signifie que le fichier sera vidé.
+<br>
+Cela évite de conserver les anciennes données
+après l'écriture du nouveau JSON.
+</p>
+
+<h3>Ligne 48 - Écriture du nouveau contenu</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>$written = fwrite($handle, $newContent);</code>
+<br><br>
+<strong>Explication :</strong>
+fwrite() écrit le contenu de $newContent dans le fichier.
+<br>
+La valeur retournée indique le nombre d'octets écrits.
+<br>
+On stocke cette valeur dans $written pour vérifier
+si l'écriture est complète.
+</p>
+
+<h3>Ligne 49 - Vérification de l'écriture</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>if ($written === false || $written !== strlen($newContent))</code>
+<br><br>
+<strong>Explication :</strong>
+On vérifie deux conditions.
+<br>
+1. Si fwrite() retourne false, l'écriture a échoué.
+<br>
+2. Si le nombre d'octets écrits est différent de la longueur
+du contenu attendu, l'écriture est incomplète.
+<br>
+strlen() retourne la longueur de la chaîne en octets.
+<br>
+L'opérateur || signifie OU.
+</p>
+
+<h3>Ligne 50 - Déverrouillage en cas d'erreur</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>flock($handle, LOCK_UN);</code>
+<br><br>
+<strong>Explication :</strong>
+On libère le verrou du fichier avant de quitter le programme.
+</p>
+
+<h3>Ligne 51 - Fermeture du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>fclose($handle);</code>
+<br><br>
+<strong>Explication :</strong>
+On ferme le fichier JSON pour libérer la ressource.
+</p>
+
+<h3>Ligne 52 - Suppression du MP3</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>Explication :</strong>
+Si l'enregistrement JSON échoue, on supprime le MP3
+pour éviter de conserver un fichier qui n'est pas référencé
+dans la playlist.
+</p>
+
+<h3>Ligne 53 - Message d'erreur</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>die("Erreur lors de l'enregistrement dans music.json !");</code>
+<br><br>
+<strong>Explication :</strong>
+On affiche un message d'erreur puis on arrête le programme.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 45 - تحويل البيانات إلى JSON</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$newContent = json_encode($playlists, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة json_encode() تحوّل بيانات PHP إلى نص بصيغة JSON.
+<br>
+JSON_PRETTY_PRINT ترتّب البيانات وتضيف أسطر ومسافات
+باش تولّي سهلة القراءة.
+<br>
+JSON_UNESCAPED_UNICODE تخلي الحروف Unicode
+من غير ما تحوّلها إلى رموز خاصة.
+<br>
+العلامة | تجمع بين الخيارين.
+</p>
+
+<h3>السطر 46 - الرجوع إلى بداية الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>rewind($handle);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة rewind() ترجع مؤشر الملف إلى البداية.
+<br>
+هكّا نكونو مستعدين باش نكتبو المحتوى الجديد من أول الملف.
+</p>
+
+<h3>السطر 47 - مسح المحتوى القديم</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>ftruncate($handle, 0);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة ftruncate() تبدّل حجم الملف.
+<br>
+القيمة 0 معناها نفرّغو الملف بالكامل.
+<br>
+الهدف هو ما نخليوش بقايا من البيانات القديمة
+بعد كتابة JSON الجديد.
+</p>
+
+<h3>السطر 48 - كتابة المحتوى الجديد</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>$written = fwrite($handle, $newContent);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة fwrite() تكتب المحتوى الموجود في $newContent داخل الملف.
+<br>
+الدالة ترجع عدد الـ Bytes اللي تكتبو بنجاح.
+<br>
+نخزنو النتيجة في $written باش نتثبتو من نجاح الكتابة.
+</p>
+
+<h3>السطر 49 - التثبت من نجاح الكتابة</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>if ($written === false || $written !== strlen($newContent))</code>
+<br><br>
+<strong>الشرح:</strong>
+نتثبتو من زوز حالات.
+<br>
+1. إذا fwrite() رجعت false، معناها الكتابة فشلت.
+<br>
+2. إذا عدد الـ Bytes المكتوبة مختلف على الحجم المطلوب،
+معناها الكتابة ما كملتش.
+<br>
+strlen() تعطينا طول النص بالـ Bytes.
+<br>
+العلامة || معناها أو.
+</p>
+
+<h3>السطر 50 - فك القفل عند الخطأ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>flock($handle, LOCK_UN);</code>
+<br><br>
+<strong>الشرح:</strong>
+ننحّيو القفل من الملف قبل ما نوقفو البرنامج.
+</p>
+
+<h3>السطر 51 - غلق الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>fclose($handle);</code>
+<br><br>
+<strong>الشرح:</strong>
+نسكرو ملف JSON باش نحررو المورد اللي كنا نستعملو فيه.
+</p>
+
+<h3>السطر 52 - حذف ملف MP3</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>unlink($filePath);</code>
+<br><br>
+<strong>الشرح:</strong>
+إذا عملية التسجيل في JSON فشلت، نحذفو ملف MP3
+باش ما يبقاش ملف صوتي ما عندوش مرجع في الـ Playlist.
+</p>
+
+<h3>السطر 53 - عرض رسالة الخطأ</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>die("Erreur lors de l'enregistrement dans music.json !");</code>
+<br><br>
+<strong>الشرح:</strong>
+نعرضو رسالة الخطأ وبعد نوقفو تنفيذ البرنامج.
+</p>
+
+</details>
+</details>
+
+<!-- PARTIE 15 -->
+<details>
+<summary>Partie 15 - Finalisation et redirection</summary>
+
+<details>
+<summary>Explication détaillée en français 🇫🇷</summary>
+
+<h3>Ligne 55 - Vidage du tampon</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>fflush($handle);</code>
+<br><br>
+<strong>Explication :</strong>
+fflush() force l'écriture des données encore présentes
+dans le tampon vers le fichier.
+<br>
+Cela aide à s'assurer que les données écrites
+sont transmises au système de fichiers.
+</p>
+
+<h3>Ligne 56 - Libération du verrou</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>flock($handle, LOCK_UN);</code>
+<br><br>
+<strong>Explication :</strong>
+On retire le verrou exclusif du fichier.
+<br>
+D'autres processus peuvent maintenant essayer
+d'accéder au fichier.
+</p>
+
+<h3>Ligne 57 - Fermeture du fichier</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>fclose($handle);</code>
+<br><br>
+<strong>Explication :</strong>
+On ferme le fichier JSON après avoir terminé
+la lecture et l'écriture.
+</p>
+
+<h3>Ligne 58 - Redirection finale</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>header("Location: index.html");</code>
+<br><br>
+<strong>Explication :</strong>
+Après l'enregistrement réussi de la chanson,
+on redirige l'utilisateur vers index.html.
+<br>
+L'utilisateur revient donc à la page principale de MoodTunes.
+</p>
+
+<h3>Ligne 59 - Arrêt du script</h3>
+<p class="fr">
+<strong>Code :</strong>
+<code>exit();</code>
+<br><br>
+<strong>Explication :</strong>
+On arrête le script après la redirection.
+Cela évite que d'autres instructions PHP soient exécutées.
+</p>
+
+</details>
+
+<details>
+<summary>شرح مفصّل بالعربية 🇹🇳</summary>
+
+<h3>السطر 55 - تفريغ البيانات المتبقية</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>fflush($handle);</code>
+<br><br>
+<strong>الشرح:</strong>
+الدالة fflush() تجبر البيانات اللي مازالت في Buffer
+باش تتكتب في الملف.
+<br>
+يعني تساعدنا نتأكدو اللي البيانات المكتوبة تبعثت
+إلى نظام الملفات.
+</p>
+
+<h3>السطر 56 - فك القفل</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>flock($handle, LOCK_UN);</code>
+<br><br>
+<strong>الشرح:</strong>
+ننحّيو القفل الحصري من الملف.
+<br>
+هكّا نسمحو لعمليات أخرى إنها تحاول توصل للملف.
+</p>
+
+<h3>السطر 57 - غلق الملف</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>fclose($handle);</code>
+<br><br>
+<strong>الشرح:</strong>
+نسكرو ملف JSON بعد ما كملنا القراءة والكتابة فيه.
+</p>
+
+<h3>السطر 58 - إعادة التوجيه النهائية</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>header("Location: index.html");</code>
+<br><br>
+<strong>الشرح:</strong>
+بعد ما تنجح عملية تسجيل الأغنية،
+نرجعو المستخدم إلى الصفحة index.html.
+<br>
+يعني المستخدم يرجع للصفحة الرئيسية متاع MoodTunes.
+</p>
+
+<h3>السطر 59 - إيقاف البرنامج</h3>
+<p class="ar">
+<strong>الكود:</strong>
+<code>exit();</code>
+<br><br>
+<strong>الشرح:</strong>
+نوقفو تنفيذ PHP بعد عملية إعادة التوجيه،
+باش ما تتنفذ حتى تعليمة أخرى.
+</p>
+
+</details>
+</details>
+
+<!-- BILAN -->
+<details>
+<summary>Bilan général - Résumé du fonctionnement</summary>
+
+<details>
+<summary>Résumé en français 🇫🇷</summary>
+
+<p class="fr">
+Ce script PHP permet à l'utilisateur d'ajouter une chanson
+à une playlist de MoodTunes.
+<br><br>
+1. Il vérifie que le formulaire utilise POST.
+<br>
+2. Il récupère le nom et le Mood sélectionné.
+<br>
+3. Il vérifie les informations envoyées.
+<br>
+4. Il vérifie le fichier MP3, sa taille, son extension et son type MIME.
+<br>
+5. Il identifie la playlist correspondante au Mood.
+<br>
+6. Il crée le dossier music si nécessaire.
+<br>
+7. Il enregistre le fichier MP3 avec un nom unique.
+<br>
+8. Il ouvre et lit music.json.
+<br>
+9. Il ajoute les informations de la chanson à la playlist.
+<br>
+10. Il sauvegarde les nouvelles données JSON.
+<br>
+11. Il ferme le fichier et redirige l'utilisateur vers index.html.
+</p>
+
+</details>
+
+<details>
+<summary>الخلاصة بالعربية 🇹🇳</summary>
+
+<p class="ar">
+الكود هذا يسمح للمستخدم باش يزيد أغنية جديدة إلى Playlist
+في تطبيق MoodTunes.
+<br><br>
+1. يتثبت اللي الفورم يستعمل POST.
+<br>
+2. يستقبل اسم الأغنية والـ Mood المختارة.
+<br>
+3. يتثبت من صحة المعلومات.
+<br>
+4. يتثبت من ملف MP3 والحجم والامتداد ونوع الملف.
+<br>
+5. يحدد الـ Playlist المناسبة حسب الـ Mood.
+<br>
+6. ينشئ مجلد music إذا موش موجود.
+<br>
+7. يحفظ ملف MP3 باسم عشوائي.
+<br>
+8. يفتح ويقرأ ملف music.json.
+<br>
+9. يضيف معلومات الأغنية إلى الـ Playlist المختارة.
+<br>
+10. يحفظ البيانات الجديدة في JSON.
+<br>
+11. يسكر الملف ويرجع المستخدم إلى index.html.
+</p>
+
+</details>
+</details>
+
+</body>
+</html>

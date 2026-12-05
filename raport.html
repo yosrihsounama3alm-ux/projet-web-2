@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Reports</title>
+
+    <style>
+/* =====================================
+   GENERAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+    color: #1F2937;
+    padding: 30px 15px;
+    min-height: 100vh;
+}
+
+/* =====================================
+   PAGE TITLE
+===================================== */
+
+h1 {
+    text-align: center;
+    color: #7C3AED;
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+/* =====================================
+   DETAILS CONTAINER
+===================================== */
+
+details {
+    width: 100%;
+    min-height: 150px;
+    margin: 25px auto;
+    background: white;
+    border: 2px solid #DDD6FE;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(124, 58, 237, 0.12);
+    transition: 0.3s ease;
+}
+
+/* DETAILS HOVER */
+
+details:hover {
+    border-color: #7C3AED;
+    box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+}
+
+/* =====================================
+   SUMMARY
+===================================== */
+
+details summary {
+    padding: 30px;
+    font-size: 25px;
+    font-weight: bold;
+    color: #6D28D9;
+    background: #F5F3FF;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* REMOVE DEFAULT ARROW */
+
+details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* CUSTOM ARROW */
+
+details summary::after {
+    content: "+";
+    position: absolute;
+    right: 30px;
+    font-size: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* OPEN DETAILS */
+
+details[open] summary {
+    background: #7C3AED;
+    color: white;
+}
+
+details[open] summary::after {
+    content: "−";
+}
+
+/* =====================================
+   IFRAME
+===================================== */
+
+details iframe {
+    display: block;
+    width: 98%;
+    height: 1200px;
+    margin: 15px auto;
+    border: none;
+    border-radius: 12px;
+    background: white;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px 8px;
+    }
+
+    details {
+        margin: 15px auto;
+    }
+
+    details summary {
+        padding: 22px;
+        font-size: 20px;
+    }
+
+    details iframe {
+        width: 98%;
+        height: 850px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>My Reports</h1>
+        <p>Explore my JavaScript and PHP reports</p>
+    </header>
+
+    <main class="container">
+
+        <details id="dt1" onclick="cls(2)">
+            <summary>JavaScript</summary>
+            <iframe src="raport/js.html" title="JavaScript Report"></iframe>
+        </details>
+
+        <details id="dt2" onclick="cls(1)">
+            <summary>PHP</summary>
+            <iframe src="raport/php.html" title="PHP Report"></iframe>
+        </details>
+
+    </main>
+
+    <footer>
+        <p>© 2026 - My Web Development Reports</p>
+    </footer>
+
+    <script>
+        function cls(a) {
+            document.getElementById("dt" + String(a)).removeAttribute("open");
+        }
+    </script>
+
+</body>
+</html>

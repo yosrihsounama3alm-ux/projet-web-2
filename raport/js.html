@@ -1,0 +1,1415 @@
+<body>
+    <section>
+    <fieldset>
+        <legend>javascript</legend>
+        <details>
+            <summary>arabic</summary>
+            <details>
+                <summary>parter 1 - Selection DOM</summary>
+                <h3 onclick="affall(4,8)">4 -->8</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(4)">4</h5>
+                        <p>نختار العنصر HTML اللي عنده id="subtitle". <br> - نخزّنوه في المتغيّر subtitle.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(5)">5</h5>
+                        <p>نبدّل النص الموجود داخل العنصر بالنص الجديد.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(6)">6</h5>
+                        <p>نبدّل لون النص إلى البنفسجي.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(7)">7</h5>
+                        <p>- نختار العنصر اللي عنده id="header".</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(8)">8</h5>
+                        <p>- نضيفولو class اسمها animated باش تتطبّق عليه animation الموجودة في CSS.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary >parter 2 - Mode Jour / Nuit</summary>
+                <h3 onclick="affall(12,17)">12-->17</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(12)">12</h5>
+                        <p>نختار الزر الموجود في HTML واللي عنده id="theme-btn" ونخزّنوه في المتغيّر themeBtn.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(13)">13</h5>
+                        <p>كي المستخدم يضغط على الزر، تتنفّذ الأوامر الموجودة داخل function.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(14)">14</h5>
+                        <p>- إذا dark-mode موجودة، ننحّيوها. <br>
+                            - إذا موش موجودة، نضيفوها.<br>
+                            يعني نبدّل بين الوضع العادي والوضع الليلي.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(15)">15</h5>
+                        <p>classList.contains() تتثبّت إذا الـ class موجودة. <br>
+                            إذا الوضع الليلي مفعّل، نبدّل نص الزر إلى Mode jour.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(16)">16</h5>
+                        <p>نرجّع نص الزر إلى Mode nuit.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 3 - Les Humeurs</summary>
+                <h3 onclick="affall(21,52)">21-->52</h3>
+                <ul>
+                    <li onclick="affall(21,52)">21-->52</li>
+                    <p>جدول يحتوي علي تفاصيل منه ايموجي و اسم و لون ختنه و عنوانه</p>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 4  - Chargement music.json</summary>
+                <h3 onclick="affall(56,67)">56-->67 </h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(56)">56</h5>
+                        <p>نعملو Object فارغ اسمو playlists. <br>
+                            باش نخزّنو فيه الموسيقى اللي باش نجيبوها من ملف music.json.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(57)">57</h5>
+                        <p>- function: إنشاء دالة. <br>
+                            - async: معناها الدالة تنجم تستعمل await وتستنى العمليات غير المتزامنة.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(58)">58</h5>
+                        <p>fetch("music.json"): نطلبو من JavaScript يقرى ملف JSON. <br>
+                            await: نستناو حتى توصلنا النتيجة. <br>
+                            response: نخزّنو فيه الاستجابة.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(59)">59</h5>
+                        <p>- response.ok: ترجع true إذا الطلب نجح.
+                            - !: معناها NOT (عكس).
+                            - throw new Error: نعملو خطأ إذا التحميل فشل.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(60)">60</h5>
+                        <p>هنا تصير أهم عملية: <br>
+                            - response.json(): تحوّل محتوى JSON إلى JavaScript Object. <br>
+                            - await: نستناو حتى تكمل عملية التحويل. <br>
+                            - playlists: نخزّنو فيه البيانات.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(61)">61</h5>
+                        <p>نظهرو رسالة في Console متاع المتصفح إذا التحميل نجح.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(62,66)">62-->66</h5>
+                        <p>إذا صار خطأ في try، البرنامج يدخل إلى catch.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 5 - Récupération des éléments</summary>
+                <h3  onclick="affall(71,78)">71-->78</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(71)">71</h5>
+                        <p>نجيب عنصر HTML الذي عنده id="mood-buttons"، وهو المكان الذي توجد فيه أزرار الحالات المزاجية.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(72)">72</h5>
+                        <p>متغير يبدأ من 0 ويحسب عدد المرات التي اختار فيها المستخدم حالة مزاجية.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(73)">73</h5>
+                        <p>نجيب عنصر HTML الذي سيعرض عدد الاختيارات.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(74)">74</h5>
+                        <p>نجيب العنصر الذي سيعرض عنوان الـ Playlist.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(75)">75</h5>
+                        <p>نجيب العنصر الذي ستظهر داخله قائمة الأغاني.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(76)">76</h5>
+                        <p>نجيب القسم الذي يحتوي على الـ Playlist.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(77)">77</h5>
+                        <p>نجيب العنصر الذي سيعرض رسائل للمستخدم، مثل رسالة نجاح أو خطأ.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(78)">78</h5>
+                        <p>متغير يخزّن اسم الـ Playlist المختارة. <br>
+                            null معناها أن المستخدم لم يختر أي Playlist بعد.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 6- Afficher les chansons</summary>
+                <h3 onclick="affall(82,107)">82-->107</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(82)">82</h5>
+                        <p>function: إنشاء دالة. <br>
+                            displaySongs: اسم الدالة. <br>
+                            songs: Parameter، يعني متغير يستقبل قائمة الأغاني.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(83)">83</h5>
+                        <p>
+                                نفرّغ عنصر playlist من المحتوى القديم قبل ما نعرض الأغاني الجديدة. <br>
+                                علاش؟ باش ما تتعاودش نفس الأغاني كل مرة.
+                            </p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(84)">84</h5>
+                        <p>forEach() تعمل دورة على كل عنصر موجود في المصفوفة. <br>
+                            - song: الأغنية الحالية. <br>
+                            - index: رقم ترتيب الأغنية، يبدأ من 0.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(85,86)">85-->86</h5>
+                        <p>
+                            document.createElement() تنشئ عنصر HTML جديد. <br>
+                            - li: عنصر قائمة. <br>
+                            - span: عنصر لعرض اسم الأغنية. <br>
+                            يعني JavaScript تنشئ HTML جديد من غير ما نكتبو مباشرة في ملف HTML 
+                        </p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(87,88)">87-->88</h5>
+                        <p>هنا نستعمل typeof باش نعرف نوع المتغير. <br>
+                            عندنا حالتين: <br>
+                                   الحالة الأولى: الأغنية عبارة عن String <br>
+                                    الحالة الثانية: الأغنية عبارة عن Object</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(89)">89</h5>
+                        <p>appendChild() تضيف عنصر داخل عنصر آخر. <br>
+                            هنا نضيف span داخل li.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(90)">90</h5>
+                        <p>عنا شرطين: <br>
+                            - typeof song === "object": نتأكد أن الأغنية Object. <br>
+                            - song.file: نتأكد أن عندها ملف صوتي. <br>
+                            && معناها AND، يعني الشرطين لازم يكونوا صحيحين.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(91,96)">91--->96</h5>
+                    </li>
+                    <p>
+                            <table>
+                                <tr onclick="aff(91)"><td>createElement("audio")</td><td>	إنشاء مشغل صوت</td></tr>
+                                <tr onclick="aff(92)"><td>controls = true</td><td>	إظهار أزرار التشغيل</td></tr>
+                                <tr onclick="aff(93)"><td>src = song.file</td><td>	تحديد مسار ملف MP3</td></tr>
+                                <tr onclick="aff(94)"><td>preload = "none"</td><td>	عدم تحميل الصوت مسبقاً</td></tr>
+                                <tr onclick="aff(95)"><td>appendChild(audio)</td><td>	إضافة المشغل إلى LI</td></tr>
+                            </table>
+                        </p>
+                    <li>
+                        <h5 onclick="aff(97,98)">97-->98</h5>
+                        <p>ننـشئ Button جديد ونحطّو فيه علامة X.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(99,103)">99-->103</h5>
+                        <p>addEventListener() تسمح لنا نراقب الأحداث. <br>
+                            - "click": الحدث هو الضغط على الزر. <br>
+                            - function(): الكود اللي يتنفذ وقت الضغط. <br>
+                            - li.remove(): حذف عنصر الأغنية من HTML. <br>
+                            - feedbackMsg.textContent: عرض رسالة نجاح. <br>
+                            - feedbackMsg.style.color: تغيير لون الرسالة إلى الأخضر.</p>
+                    </li>
+                    
+                    <li>
+                        <h5 onclick="aff(104)">104</h5>
+                        <p>نضيف زر الحذف داخل عنصر الأغنية.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(105)">105</h5>
+                        <p>نضيف عنصر الأغنية كاملاً إلى القائمة الموجودة في HTML.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 7 - Création des boutons Mood</summary>
+                <h3 onclick="affall(111,138)">111-->136</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(111)">111</h5>
+                        <p>moods: Array فيها الحالات المزاجية. <br>
+                            forEach(): تدور على كل عنصر في Array. <br>
+                            mood: الحالة المزاجية الحالية.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(112)">112</h5>
+                        <p>ننشئ Button جديد باستعمال JavaScript.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(113)">113</h5>
+                        <p>نحدد النص اللي يظهر داخل الزر.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(114)">114</h5>
+                        <p>نغيّر لون خلفية الزر حسب لون الحالة المزاجية. <br>
+                            مثلاً Joyeux يكون أصفر.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(115)">115</h5>
+                        <p>setAttribute() تسمح بإضافة Attribute لعنصر HTML.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(116)">116</h5>
+                        <p>نضيف aria-label لتحسين إمكانية الوصول (Accessibilité)، خاصة بالنسبة لقارئات الشاشة</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(117)">117</h5>
+                        <p>معناها وقت المستخدم يضغط على Button، يتنفذ الكود الموجود داخل Function. <br>
+                            click هو Event (حدث</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(118,119)">118-->119</h5>
+                        <p>نستخرج اسم Playlist المرتبطة بالحالة المزاجية. <br>
+                            ثم: <br>
+                            هنا نستعمل اسم Playlist باش نجيبو الأغاني الموجودة داخل Object اسمه playlists. <br>
+                            يعني playlists[playlistName] ترجع Array متاع الأغاني. <br>
+                            ملاحظة: الأقواس [] هنا تسمح لنا بالوصول إلى Property باستعمال متغير.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(120,124)">120-->124</h5>
+                        <p>- !songs: معناها ما فماش Playlist أو القيمة غير موجودة. <br>
+                            - textContent: نعرض رسالة الخطأ. <br>
+                            - style.color: نغيّر لون الرسالة إلى الأحمر. <br>
+                            - return: نوقف تنفيذ Function الحالية. <br>
+                            يعني إذا Playlist غير موجودة، ما نكملوش بقية الكود.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(125)">125</h5>
+                        <p>++ تزيد 1 إلى قيمة المتغير.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(125)"></h5>
+                        <p>نعرض العدد في صفحة HTML </p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(127)">127</h5>
+                        <p>إذا عدد الاختيارات أكبر من 5، نعرض رسالة في Console.<br>
+                            console.log() تستعمل لإظهار معلومات في Developer Console.</p>
+                    </li>
+                    
+                    <li>
+                        <h5 onclick="aff(128)">128</h5>
+                        <p>querySelectorAll("button") تجيب جميع أزرار Button الموجودة داخل moodButtons.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(129)">129</h5>
+                        <p>ندور على كل الأزرار ونحذف منها Class اسمها selected. <br>
+                            علاش؟ <br>
+                            باش ما يبقاش أكثر من زر محدد في نفس الوقت.</p>
+                    </li>
+                
+                    <li>
+                        <h5 onclick="aff(130)">130</h5>
+                        <p>نضيف Class اسمها selected للزر اللي ضغط عليه المستخدم.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(131)">131</h5>
+                        <p>نخزّن اسم Playlist الحالية في المتغير currentPlaylistName. <br>
+                            باش تنجم أجزاء أخرى من JavaScript تستعملها، مثلاً وقت إضافة أغنية جديدة.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(132)">132</h5>
+                        <p>نغيّر العنوان حسب الحالة المختارة. <br>
+                            مثلاً: <br>
+                            🎶 Ta playlist : Bangers & Summer Hits</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(133)">133</h5>
+                        <p>هنا نستدعي الدالة اللي فسّرناها قبل. <br>
+                            نعطيوها Array متاع الأغاني باش تعرضهم في HTML.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(134)">134</h5>
+                        <p>نحذف Class اسمها hidden من قسم Playlist. <br>
+                        وقت نحذفوها، قسم Playlist يظهر للمستخدم.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(135)">137</h5>
+                        <p>نفرّغ رسالة الخطأ أو النجاح القديمة.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(137)">137</h5>
+                        <p>نضيف الزر الجديد داخل عنصر moodButtons. <br>
+                            وهذا يصير لكل Mood بفضل forEach().</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 8 - Rechercher une chanson</summary>
+                <h3 onclick="affall(142,160)">142-->160</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(142)">142</h5>
+                        <p>نجيبو عنصر HTML اللي عندو: <br>
+                            input id="search-input"    <br>
+                            ونخزّنوه في المتغير searchInput. <br>
+                        </p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(143)">143</h5>
+                        <p>addEventListener() تراقب الأحداث. <br>
+                            هنا استعملنا "input"، معناها كل ما المستخدم يكتب أو يمسح حرف، تتنفذ Function. <br>
+                            الفرق بين click و input: <br>
+                            - click: وقت الضغط على عنصر. <br>
+                            - input: وقت تغيير محتوى Input.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(144)">144</h5>
+                        <p>عنا زوز حاجات: <br>
+                            - value: تجيب النص اللي كتبو المستخدم. <br>
+                            - toLowerCase(): تحوّل الحروف إلى حروف صغيرة (Minuscules). <br>
+                            علاش؟ باش البحث ما يتأثرش بالحروف الكبيرة والصغيرة.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(145)">145</h5>
+                        <p>querySelectorAll("li") تجيب جميع عناصر li الموجودة داخل playlist. <br>
+                            المتغير songs يحتوي على العناصر الثلاثة.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(146)">146</h5>
+                        <p>متغير يبدأ من صفر. <br>
+                            وظيفته حساب عدد الأغاني اللي تطابق البحث</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(147)">147</h5>
+                        <p>
+                            forEach() تدور على كل أغنية موجودة في القائمة. <br>
+                            song تمثل الأغنية الحالية في كل دورة.
+                        </p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(148)">148</h5>
+                        <p>textContent: تجيب النص الموجود داخل عنصر الأغنية. <br>
+                            toLowerCase(): تحوّل النص إلى حروف صغيرة.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(149)">149</h5>
+                        <p>includes() تتحقق إذا النص يحتوي على الكلمة اللي كتبها المستخدم.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(150,151)">150-->151</h5>
+                        <p>إذا الأغنية تطابق البحث: <br>
+                            - display = "flex": نظهر الأغنية. <br>
+                            - found++: نزيد عدّاد النتائج بواحد.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(153)">150</h5>
+                        <p>إذا الأغنية ما تطابقش البحث، نخفيها من الصفحة. <br>
+                            - none: العنصر ما يظهرش. <br>
+                            - flex: العنصر يظهر باستعمال Flexbox.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(155)"></h5>
+                        <p>هنا عنا شرطين: <br>
+                            - found === 0: ما لقيناش حتى أغنية. <br>
+                            - songs.length > 0: القائمة فيها أغاني أصلاً. <br>
+                            && معناها AND، لازم الشرطين يكونوا صحيحين.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(156,157)">156-->157</h5>
+                        <p>نعرض رسالة تقول للمستخدم ما لقيناش الأغنية، ونخلي لونها أحمر.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(159)">159</h5>
+                        <p>إذا لقينا أغنية أو أكثر، نمسحو رسالة الخطأ القديمة.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 9 - Humeur Surprise</summary>
+                <h3 onclick="affall(164,170)">164--></h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(164)"></h5>
+                        <p>نجيبو عنصر HTML اللي عندو: <br>
+                             id="surprise-btn">Surprise <br>
+                            ونخزّنوه في المتغير surpriseBtn.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(165)">165</h5>
+                        <p>addEventListener("click") معناها نستناو المستخدم يضغط على زر Surprise. <br>
+                            وقت يضغط، تتنفذ Function الموجودة داخلها.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(166)">166</h5>
+                        <p>هذا أهم سطر في الجزء هذا. فيه 3 عمليات: <br>
+                            أولاً: Math.random() <br>
+                            ترجع عدد عشوائي بين 0 و1.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(167)">167</h5>
+                        <p>querySelectorAll("button") تجيب جميع الأزرار الموجودة داخل moodButtons. <br>
+                            مثلاً: <br>
+                            - Button 0: Joyeux <br>
+                            - Button 1: Mélancolique <br>
+                            - Button 2: Motivé <br>
+                            - Button 3: Stressé <br>
+                            - Button 4: Amoureux</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(168)">168</h5>
+                        <p>- buttons[randomIndex]: نختار الزر حسب الرقم العشوائي. <br>
+                            - .click(): نعملوله Click آلياً. <br>
+                            يعني المستخدم ما يحتاجش يختار Mood بنفسه. <br>
+                            والأهم: الضغط الآلي هذا يشغّل نفس الكود الموجود في addEventListener("click") متاع أزرار Moods. <br>
+                            يعني: <br>
+                            1. اختيار Mood عشوائية. <br>
+                            2. تحديد الزر المختار. <br>
+                            3. جلب Playlist المرتبطة بيها. <br>
+                            4. عرض الأغاني. <br>
+                            5. تحديث عدّاد الاختيارات.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(170)">170</h5>
+                        <p> تحميل الموسيقى <br>هنا نستدعيو الدالة loadMusic().</p>
+                    </li>
+            </details>
+        </details>
+        <!----------------------------------------------------------------------------------------------->
+        <details>
+            <summary>frencai</summary>
+            <details>
+                <summary>parter 1 - Selection DOM</summary>
+                <h3></h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(4)">4</h5>
+                        <p>p>Nous sélectionnons l'élément HTML qui possède l'id « subtitle ». <br> - Nous le stockons dans la variable subtitle.
+                        </p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(5)">5</h5>
+                        <p>Nous remplaçons le texte contenu dans l'élément par le nouveau texte.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(6)">6</h5>
+                        <p>Nous changeons la couleur du texte en violet.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(7)">7</h5>
+                        <p>- On sélectionne l'élément qui possède l'id « header ».</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(8)">8</h5>
+                        <p>- Ajoutez une classe appelée animation pour lui appliquer l'animation en CSS.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 2 - Mode Jour / Nuit</summary>
+                <h3 onclick="affall(12,17)">12-->17</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(12)">12</h5>
+                        <p>Nous sélectionnons le bouton présent dans le HTML qui possède l'attribut `id="theme-btn"` et nous le stockons dans la variable `themeBtn`.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(13)">13</h5>
+                        <p>Lorsque l'utilisateur clique sur le bouton, les instructions situées à l'intérieur de la fonction sont exécutées.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(14)">14</h5>
+                        <p>- Si le mode sombre est présent, on le retire. <br>
+                            - S'il est absent, on l'ajoute. <br>
+                            En d'autres termes, on bascule entre le mode normal et le mode sombre.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(15)">15</h5>
+                        <p>`classList.contains()` vérifie si la classe est présente. <br>
+                            Si le mode nuit est activé, on change le texte du bouton en « Mode jour ».</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(16)">16</h5>
+                        <p>Nous remettons le texte du bouton à « Mode nuit ».</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 3 - Les Humeurs</summary>
+                <h3 onclick="affall(21,52)">21-->52</h3>
+                <ul>
+                    <li onclick="affall(21,52)">21-->52 <br>
+                    <p>Un tableau contenant des détails, notamment un emoji, un nom, une couleur et une adresse.</p>
+                    </li>
+            </ul>
+            </details>
+            <details>
+                <summary>parter 4  - Chargement music.json</summary>
+                <h3 onclick="affall(56,67)">56-->67 </h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(56)">56</h5>
+                        <p>Nous créons un objet vide nommé `playlists`. <br>
+                            Il servira à stocker la musique que nous récupérerons depuis le fichier `music.json`.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(57)">57</h5>
+                        <p>- function : Création d'une fonction. <br>
+                            - async : Indique que la fonction peut utiliser `await` et attendre des opérations asynchrones.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(58)">58</h5>
+                        <p>fetch("music.json") : on demande à JavaScript de lire un fichier JSON. <br>
+                            await : on attend que le résultat nous parvienne. <br>
+                            response : on y stocke la réponse.</p>
+                    </li>
+                    <li>
+                        <h5  onclick="aff(59)">59</h5>
+                        <p>- response.ok : renvoie true si la requête a réussi. <br>
+                            - ! : signifie NOT (négation). <br>
+                            - throw new Error : on génère une erreur si le chargement a échoué.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(60)">60</h5>
+                        <p>C'est ici qu'a lieu l'opération la plus importante : <br>
+                            - response.json() : convertit le contenu JSON en un objet JavaScript. <br>
+                            - await : on attend que l'opération de conversion soit terminée. <br>
+                            - playlists : on y stocke les données.</p>
+                    </li>
+                    <li>
+                        <h5  onclick="aff(61)">61</h5>
+                        <p>Affichons un message dans la console du navigateur si le chargement réussit./p>
+                    </li>
+                    <li>
+                        <h5  onclick="affall(62,66)">62-->66</h5>
+                        <p>Si une erreur survient dans le bloc `try`, le programme passe dans le bloc `catch`.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 5 - Récupération des éléments</summary>
+                <h3  onclick="affall(71,78)">71-->78</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(71)">71</h5>
+                        <p>Nous récupérons l'élément HTML ayant l'id « mood-buttons », qui est l'endroit où se trouvent les boutons des états d'humeur.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(72)">72</h5>
+                        <p>Une variable qui commence à 0 et compte le nombre de fois où l'utilisateur a choisi un état émotionnel.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(73)">73</h5>
+                        <p>Nous récupérons l'élément HTML qui affichera le nombre de choix.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(74)">74</h5>
+                        <p>Nous récupérons l'élément qui affichera le titre de la playlist.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(75)">75</h5>
+                        <p>Nous sélectionnons l'élément dans lequel la liste des chansons s'affichera.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(76)">76</h5>
+                        <p>Nous accédons à la section qui contient la playlist.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(77)">77</h5>
+                        <p>Nous ajoutons l'élément qui affichera des messages à l'utilisateur, comme un message de réussite ou d'erreur.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(78)">78</h5>
+                        <p>Une variable qui stocke le nom de la playlist sélectionnée. <br>
+                            « null » signifie que l'utilisateur n'a pas encore sélectionné de playlist.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                    <summary>parter 6- Afficher les chansons</summary>
+                    <h3 onclick="affall(82,107)">82-->107</h3>
+                    <ul>
+                        <li>
+                            <h5 onclick="aff(82)">82</h5>
+                            <p>function : Création d'une fonction. <br>
+                                displaySongs : Nom de la fonction. <br>
+                                songs : Paramètre, c'est-à-dire une variable qui reçoit la liste des chansons.</p>
+                        </li>
+                        <li>
+                            <h5 onclick="aff(83)">83</h5>
+                            <p>Nous vidons l'élément « playlist » de son ancien contenu avant d'y afficher les nouvelles chansons. <br>
+                                Pourquoi ? Pour éviter que les mêmes chansons ne réapparaissent à chaque fois.</p>
+                        </li>
+                        <li>
+                            <h5 onclick="aff(84)">84</h5>
+                            <p>
+                                La méthode `forEach()` parcourt chaque élément du tableau. <br>
+                                - song : Le morceau en cours. <br>
+                                - index : Le numéro de position du morceau, à partir de 0.
+                            </p>
+                        </li>
+                        <li>
+                            <h5 onclick="affall(85,86)">85-->86</h5>
+                            <p>
+                                `document.createElement()` crée un nouvel élément HTML. <br>
+                                - `li` : un élément de liste. <br>
+                                - `span` : un élément destiné à afficher le nom de la chanson. <br>
+                                En d'autres termes, JavaScript génère du nouveau code HTML sans qu'il soit nécessaire de l'écrire directement dans le fichier HTML.
+                            </p>
+                        </li>
+                        <li>
+                            <h5 onclick="aff(87,88)">87-->88</h5>
+                            <p>Ici, nous utilisons `typeof` pour déterminer le type de la variable. <br>
+                                Nous avons deux cas : <br>
+                                Premier cas : la chanson est une chaîne de caractères (String). <br>
+                                Deuxième cas : la chanson est un objet (Object).</p>
+                        </li>
+                        <li>
+                            <h5 onclick="aff(89)">89</h5>
+                            <p >appendChild() ajoute un élément à l'intérieur d'un autre élément. <br>
+                                Ici, nous ajoutons un span à l'intérieur d'un li.</p>
+                        </li>
+                        <li>
+                            <h5 onclick="aff(90)">90</h5>
+                            <p>Nous avons deux conditions : <br>
+                                - typeof song === "object" : on vérifie que song est un objet (Object). <br>
+                                - song.file : on vérifie qu'elle possède un fichier audio. <br>
+                                && signifie « ET » (AND) ; cela implique que les deux conditions doivent être vraies.</p>
+                        </li>
+                        <li>
+                            <h5 onclick="aff()"></h5>
+                            
+                        </li>
+                        <p>
+                            <table>
+                            <tr onclick="aff(91)"><td>createElement("audio")</td><td>	Créer un lecteur audio</td></tr>
+                            <tr onclick="aff(92)"><td>controls = true</td><td>	Afficher les contrôles de lecture</td></tr>
+                            <tr onclick="aff(93)"><td>src = song.file</td><td>	Définir le chemin du fichier MP3</td></tr>
+                            <tr onclick="aff(94)"><td>preload = "none"</td><td>	Ne pas précharger l'audio</td></tr>
+                            <tr onclick="aff(95)"><td>appendChild(audio)</td><td>	Ajouter le lecteur au LI</td></tr>
+                            </table>
+                        </p>
+                        <li>
+                            <h5 onclick="affall(97,89)">97-->98</h5>
+                            <p>Nous créons un nouveau bouton et y plaçons un signe X.</p>
+                        </li>
+                        <li>
+                            <h5 onclick="affall(99 ,103)">99-->103</h5>
+                            <p>`addEventListener()` nous permet de surveiller les événements. <br>
+                                - "click" : l'événement correspond à un clic sur le bouton. <br>
+                                - `function()` : le code qui s'exécute lors du clic. <br>
+                                - `li.remove()` : supprime l'élément (la chanson) du HTML. <br>
+                                - `feedbackMsg.textContent` : affiche un message de réussite. <br>
+                                - `feedbackMsg.style.color` : change la couleur du message en vert.</p>
+                        </li>
+                        <li>
+                            <h5 onclick="aff(104)">104</h5>
+                            <p>Nous ajoutons un bouton de suppression à l'intérieur de l'élément de la chanson.</p>
+                        </li>
+                        <li>
+                            <h5 onclick="aff(105)">105</h5>
+                            <p>Nous ajoutons l'élément de chanson complet à la liste présente dans le HTML.</p>
+                        </li>
+                    </ul>
+            </details>
+            <details>
+                <summary>parter 7 - Création des boutons Mood</summary>
+                <h3 onclick="affall(111,138)">111-->136</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(111)">111</h5>
+                        <p>moods : un tableau (Array) contenant les états émotionnels. <br>
+                            forEach() : parcourt chaque élément du tableau. <br>
+                            mood : l'état émotionnel actuel.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(112)">112</h5>
+                        <p>Nous créons un nouveau bouton en utilisant JavaScript.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(113)">113</h5>
+                        <p>Nous définissons le texte qui s'affiche à l'intérieur du bouton.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(114)">114</h5>
+                        <p>Nous modifions la couleur d'arrière-plan du bouton en fonction de la couleur associée à l'état émotionnel. <br>
+                            Par exemple, « Joyeux » sera jaune.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(115)">115</h5>
+                        <p>setAttribute() permet d'ajouter un attribut à un élément HTML.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(116)">116</h5>
+                        <p>Nous ajoutons `aria-label` pour améliorer l'accessibilité, notamment pour les lecteurs d'écran.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(117)">117</h5>
+                        <p>Cela signifie que lorsque l'utilisateur clique sur un bouton, le code contenu dans la fonction est exécuté. <br>
+                            Le clic est un événement.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(118,119)">118-->119</h5>
+                        <p>Nous extrayons le nom de la playlist associée à l'humeur. <br>
+                            Ensuite : <br>
+                            Ici, nous utilisons le nom de la playlist pour récupérer les chansons contenues dans un objet appelé `playlists`. <br>
+                            Autrement dit, `playlists[playlistName]` renvoie un tableau (array) de chansons. <br>
+                            Remarque : les crochets `[]` permettent ici d'accéder à une propriété en utilisant une variable.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(120,124)">120-->124</h5>
+                        <p>- !songs : signifie qu'il n'y a pas de playlist ou que la valeur est inexistante. <br>
+                            - textContent : on affiche le message d'erreur. <br>
+                            - style.color : on change la couleur du message en rouge. <br>
+                            - return : on interrompt l'exécution de la fonction actuelle. <br>
+                            En d'autres termes, si la playlist n'existe pas, on ne poursuit pas l'exécution du reste du code.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(125)">125</h5>
+                        <p>++ ajoute 1 à la valeur de la variable.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(126)">126</h5>
+                        <p>Nous affichons le nombre sur une page HTML.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(127)">127</h5>
+                        <p>Si le nombre de choix est supérieur à 5, nous affichons un message dans la console. <br>
+                            `console.log()` est utilisée pour afficher des informations dans la console de développement.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(128)">128</h5>
+                        <p>querySelectorAll("button") récupère tous les boutons présents à l'intérieur de moodButtons.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(129)">129</h5>
+                        <p>Nous parcourons tous les boutons et en supprimons la classe nommée « selected ». <br>
+                            Pourquoi ? <br>
+                            Pour éviter qu'il n'y ait plus d'un bouton sélectionné en même temps.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(130)">130</h5>
+                        <p>Nous ajoutons une classe nommée « selected » au bouton sur lequel l'utilisateur a cliqué.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(131)">131</h5>
+                        <p>Nous stockons le nom de la playlist actuelle dans la variable `currentPlaylistName`. <br>
+                            Cela permet à d'autres parties du code JavaScript de l'utiliser, par exemple lors de l'ajout d'une nouvelle chanson.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(132)">132</h5>
+                        <p>Nous modifions le titre en fonction de la situation choisie. <br>
+                            Par exemple : <br>
+                            🎶 Ta playlist : Bangers & Summer Hits</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(133)">133</h5>
+                        <p>Ici, nous appelons la fonction que nous avons expliquée précédemment. <br>
+                            Nous lui transmettons un tableau (array) de chansons afin qu'elle les affiche en HTML.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(134)">134</h5>
+                        <p>La classe nommée « hidden » est supprimée de la section « Playlist ». <br>
+                            Une fois supprimée, la section « Playlist » devient visible pour l'utilisateur.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(135)">135</h5>
+                        <p>Nous effaçons l'ancien message d'erreur ou de réussite.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(137)">137</h5>
+                        <p>Nous ajoutons le nouveau bouton à l'intérieur de l'élément `moodButtons`. <br>
+                            Et cela se produit pour chaque `Mood` grâce à `forEach()`.</p>
+                    </li>
+                </ul>
+                </ul>
+            </details>
+            <details>
+                <summary>parter 8 - Rechercher une chanson</summary>
+                <h3 onclick="affall(142,160)">142-->160</h3>
+                <ul>
+                    <li>
+                        <h5 onclick="aff(142)">142</h5>
+                        <p>Nous récupérons l'élément HTML possédant l'identifiant : <br>
+                        input id="search-input"    <br>
+                        et nous le stockons dans la variable searchInput. <br>
+                        </p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(143)">143</h5>
+                        <p>addEventListener() permet d'écouter les événements. <br>
+                        Ici, nous avons utilisé "input" ; cela signifie qu'à chaque fois que l'utilisateur saisit ou efface un caractère, une fonction est exécutée. <br>
+                        La différence entre click et input : <br>
+                        - click : lors d'un clic sur un élément. <br>
+                        - input : lors d'une modification du contenu d'un champ de saisie (input).</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(144)">144</h5>
+                        <p>Nous utilisons deux éléments : <br>
+                        - value : récupère le texte saisi par l'utilisateur. <br>
+                        - toLowerCase() : convertit les caractères en minuscules. <br>
+                        Pourquoi ? Pour que la recherche ne soit pas sensible à la casse (majuscules/minuscules).</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(145)">145</h5>
+                        <p>querySelectorAll("li") récupère tous les éléments li présents dans la playlist. <br>
+                        La variable songs contient ces trois éléments.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(146)">146</h5>
+                        <p>Une variable initialisée à zéro. <br>
+                        Elle sert à compter le nombre de chansons correspondant à la recherche.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(147)">147</h5>
+                        <p>
+                        forEach() parcourt chaque chanson présente dans la liste. <br>
+                        song représente la chanson en cours de traitement à chaque itération.
+                        </p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(148)">148</h5>
+                        <p>textContent : récupère le texte contenu dans l'élément de la chanson. <br>
+                        toLowerCase() : convertit le texte en minuscules.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(149)">149</h5>
+                        <p>includes() vérifie si le texte contient le mot saisi par l'utilisateur.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(150,151)">150-->151</h5>
+                        <p>Si la chanson correspond à la recherche : <br>
+                        - display = "flex" : on affiche la chanson. <br>
+                        - found++ : on incrémente le compteur de résultats de 1.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(153)">150</h5>
+                        <p>Si la chanson ne correspond pas à la recherche, on la masque de la page. <br>
+                        - none : l'élément n'est pas affiché. <br>
+                        - flex : l'élément est affiché en utilisant Flexbox.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(155)"></h5>
+                        <p>Ici, nous avons deux conditions : <br>
+                        - found === 0 : aucune chanson n'a été trouvée. <br>
+                        - songs.length > 0 : la liste contient effectivement des chansons. <br>
+                        && signifie « ET » (AND) ; les deux conditions doivent être vraies.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="affall(156,157)">156-->157</h5>
+                        <p>Nous affichons un message informant l'utilisateur que la chanson est introuvable, et nous le mettons en rouge.</p>
+                    </li>
+                    <li>
+                        <h5 onclick="aff(159)">159</h5>
+                        <p>Si une ou plusieurs chansons sont trouvées, nous effaçons l'ancien message d'erreur.</p>
+                    </li>
+                </ul>
+            </details>
+            <details>
+                <summary>Partie 9 - Humeur Surprise</summary>
+                <h3 onclick="affall(164,170)">164--></h3>
+                <ul>
+                <li>
+                    <h5 onclick="aff(164)"></h5>
+                    <p>Nous récupérons l'élément HTML qui possède l'attribut : <br>
+                    id="surprise-btn">Surprise <br>
+                    et nous le stockons dans la variable surpriseBtn.</p>
+                </li>
+                <li>
+                    <h5 onclick="aff(165)">165</h5>
+                    <p>addEventListener("click") signifie que nous attendons que l'utilisateur clique sur le bouton « Surprise ». <br>
+                    Lorsqu'il clique, la fonction située à l'intérieur est exécutée.</p>
+                </li>
+                <li>
+                    <h5 onclick="aff(166)">166</h5>
+                    <p>C'est la ligne la plus importante de cette partie. Elle comprend 3 opérations : <br>
+                    Premièrement : Math.random() <br>
+                    Elle renvoie un nombre aléatoire compris entre 0 et 1.</p>
+                </li>
+                <li>
+                    <h5 onclick="aff(167)">167</h5>
+                    <p>querySelectorAll("button") récupère tous les boutons présents dans moodButtons. <br>
+                    Par exemple : <br>
+                    - Bouton 0 : Joyeux <br>
+                    - Bouton 1 : Mélancolique <br>
+                    - Bouton 2 : Motivé <br>
+                    - Bouton 3 : Stressé <br>
+                    - Bouton 4 : Amoureux</p>
+                </li>
+                <li>
+                    <h5 onclick="aff(168)">168</h5>
+                    <p>- buttons[randomIndex] : nous sélectionnons le bouton en fonction du nombre aléatoire. <br>
+                    - .click() : nous déclenchons un clic automatiquement. <br>
+                    Cela signifie que l'utilisateur n'a pas besoin de choisir une humeur lui-même.<br>
+                    Plus important encore : ce clic automatique exécute le même code que celui contenu dans le `addEventListener("click")` des boutons « Moods ». <br>
+                    C'est-à-dire : <br>
+                    1. Sélection d'une « Mood » (ambiance) aléatoire. <br>
+                    2. Identification du bouton sélectionné. <br>
+                    3. Récupération de la playlist associée. <br>
+                    4. Affichage des chansons. <br>
+                    5. Mise à jour du compteur de sélections.</p>
+                </li>
+                <li>
+                    <h5 onclick="aff(170)">170</h5>
+                    <p> Chargement de la musique <br>Ici, nous appelons la fonction `loadMusic()`.</p>
+                </li>
+            </details>
+        </details>
+    </fieldset>
+</section>
+<aside id="aff"></aside>
+</body>
+<script>
+let t_js=[
+'// ====================================='
+,'// PARTER 1 - Selection DOM'
+,'// ====================================='
+,'let subtitle = document.getElementById("subtitle");'
+,'subtitle.textContent ="Sélectionne ton humeur pour découvrir ta playlist ! 🎧";'
+,'subtitle.style.color = "#7C3AED";'
+,'let header = document.getElementById("header");'
+,'header.classList.add("animated");'
+,'// ====================================='
+,'// PARTER 2 - Mode Jour / Nuit'
+,'// ====================================='
+,'let themeBtn = document.getElementById("theme-btn");'
+,'themeBtn.addEventListener("click", function() {'
+,'    document.body.classList.toggle("dark-mode");'
+,'    if (document.body.classList.contains("dark-mode")) {themeBtn.textContent = "☀️ Mode jour";} '
+,'    else {themeBtn.textContent = "🌙 Mode nuit";}'
+,'});'
+,'// ====================================='
+,'// PARTER 3 - Les Humeurs'
+,'// ====================================='
+,'const moods = ['
+,'    {'
+,'        emoji: "😄",'
+,'        label: "Joyeux",'
+,'        color: "#FEF08A",'
+,'        playlist: "Bangers & Summer Hits"'
+,'    },'
+,'    {'
+,'        emoji: "😢",'
+,'        label: "Mélancolique",'
+,'        color: "#BFDBFE",'
+,'        playlist: "Slow & Chill Vibes"'
+,'    },'
+,'    {'
+,'        emoji: "💪",'
+,'        label: "Motivé",'
+,'        color: "#BBF7D0",'
+,'        playlist: "Workout Power Mix"'
+,'    },'
+,'    {'
+,'        emoji: "😤",'
+,'        label: "Stressé",'
+,'        color: "#FED7AA",'
+,'        playlist: "Zen & Lofi Beats"'
+,'    },'
+,'    {'
+,'        emoji: "🥰",'
+,'        label: "Amoureux",'
+,'        color: "#FBCFE8",'
+,'        playlist: "Love Songs Forever"'
+,'    }'
+,'];'
+,'// ====================================='
+,'// PARTER 4 - Chargement music.json'
+,'// ====================================='
+,'let playlists = {};'
+,'async function loadMusic() {'
+,'    try {let response = await fetch("music.json");'
+,'        if (!response.ok) {throw new Error("Erreur de chargement du fichier JSON");}'
+,'        playlists = await response.json();'
+,'        console.log("Playlists chargées avec succès ! 🎵");'
+,'    } catch (error) {'
+,'        console.error("Erreur :", error);'
+,'        feedbackMsg.textContent ="Erreur de chargement des playlists !";'
+,'        feedbackMsg.style.color = "red";'
+,'    }'
+,'}'
+,'// ====================================='
+,'// PARTER 5 - Récupération des éléments'
+,'// ====================================='
+,'let moodButtons = document.getElementById("mood-buttons");'
+,'let moodCount = 0;'
+,'let moodCounter = document.getElementById("mood-count");'
+,'let playlistTitle = document.getElementById("playlist-title");'
+,'let playlist = document.getElementById("playlist");'
+,'let playlistSection = document.getElementById("playlist-section");'
+,'let feedbackMsg = document.getElementById("feedback-msg");'
+,'let currentPlaylistName = null;'
+,'// ====================================='
+,'// PARTER 6 - Afficher les chansons'
+,'// ====================================='
+,'function displaySongs(songs) {'
+,'    playlist.innerHTML = "";'
+,'    songs.forEach(function(song, index) {'
+,'        let li = document.createElement("li");'
+,'        let span = document.createElement("span");'
+,'        if (typeof song === "string") {span.textContent = song;} '
+,'        else {span.textContent = song.name;}'
+,'        li.appendChild(span);'
+,'        if (typeof song === "object" && song.file) {'
+,'            let audio = document.createElement("audio");'
+,'            audio.controls = true;'
+,'            audio.src = song.file;'
+,'            audio.preload = "none";'
+,'            li.appendChild(audio);'
+,'        }'
+,'        let deleteBtn = document.createElement("button");'
+,'        deleteBtn.textContent = "✕";'
+,'        deleteBtn.addEventListener("click", function() {'
+,'            li.remove();'
+,'            feedbackMsg.textContent ="Chanson supprimée de l affichage !";'
+,'            feedbackMsg.style.color = "green";'
+,'        });'
+,'        li.appendChild(deleteBtn);'
+,'        playlist.appendChild(li);'
+,'    });'
+,'}'
+,'// ====================================='
+,'// PARTER 7 - Création des boutons Mood'
+,'// ====================================='
+,'moods.forEach(function(mood) {'
+,'    let btn = document.createElement("button");'
+,'    btn.textContent = mood.emoji + " " + mood.label;'
+,'    btn.style.backgroundColor = mood.color;'
+,'    btn.setAttribute("data-playlist", mood.playlist);'
+,'    btn.setAttribute("aria-label", "Humeur " + mood.label);'
+,'    btn.addEventListener("click", function() {'
+,'        let playlistName = mood.playlist;'
+,'        let songs = playlists[playlistName];'
+,'        if (!songs) {'
+,'            feedbackMsg.textContent ="Playlist non disponible !";'
+,'            feedbackMsg.style.color = "red";'
+,'            return;'
+,'        }'
+,'        moodCount++;'
+,'        moodCounter.textContent = moodCount;'
+,'        if (moodCount > 5) {console.log("Tu changes dhumeur beaucoup aujourd hui ! 🎭");}'
+,'        let buttons = moodButtons.querySelectorAll("button");'
+,'        buttons.forEach(function(button) {button.classList.remove("selected");});'
+,'        btn.classList.add("selected");'
+,'        currentPlaylistName = playlistName;'
+,'        playlistTitle.textContent ="🎶 Ta playlist : " + playlistName;'
+,'        displaySongs(songs);'
+,'        playlistSection.classList.remove("hidden");'
+,'        feedbackMsg.textContent = "";'
+,'    });'
+,'    moodButtons.appendChild(btn);'
+,'});'
+,'// ====================================='
+,'// PARTER 8 - Rechercher une chanson'
+,'// ====================================='
+,'let searchInput = document.getElementById("search-input");'
+,'searchInput.addEventListener("input", function() {'
+,'    let searchValue = searchInput.value.toLowerCase();'
+,'    let songs = playlist.querySelectorAll("li");'
+,'    let found = 0;'
+,'    songs.forEach(function(song) {'
+,'        let songText = song.textContent.toLowerCase();'
+,'        if (songText.includes(searchValue)) {'
+,'            song.style.display = "flex";'
+,'            found++;'
+,'        } '
+,'        else {song.style.display = "none";}'
+,'    });'
+,'    if (found === 0 && songs.length > 0) {'
+,'        feedbackMsg.textContent ="Aucune chanson trouvée 😢";'
+,'        feedbackMsg.style.color = "red";'
+,'    } '
+,'    else {feedbackMsg.textContent = "";}'
+,'});'
+,'// ====================================='
+,'// PARTER 9 - Humeur Surprise'
+,'// ====================================='
+,'let surpriseBtn = document.getElementById("surprise-btn");'
+,'surpriseBtn.addEventListener("click", function() {'
+,'    let randomIndex = Math.floor(Math.random() * moods.length);'
+,'    let buttons = moodButtons.querySelectorAll("button");'
+,'    buttons[randomIndex].click();'
+,'});'
+,'loadMusic();']
+function aff(a){
+    document.getElementById("aff").innerHTML=t_js[a-1]
+}
+function affall(d,f){
+    ch=""
+    for(i=d-1;i<=f-1;i++){
+        ch=ch+t_js[i]+"<br>"
+    }
+    document.getElementById("aff").innerHTML=ch
+}
+</script>
+<style>
+
+/* ================================
+   GENERAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 25px;
+    align-items: start;
+}
+
+/* ================================
+   SECTION
+================================ */
+
+section {
+    min-width: 0;
+}
+
+fieldset {
+    border: 2px solid #ddd6fe;
+    border-radius: 15px;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+legend {
+    font-size: 23px;
+    font-weight: bold;
+    color: #7c3aed;
+    padding: 0 12px;
+    text-transform: uppercase;
+}
+
+/* ================================
+   DETAILS AND SUMMARY
+================================ */
+
+details {
+    margin: 12px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+}
+
+summary {
+    cursor: pointer;
+    padding: 15px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #5b21b6;
+    background: #ede9fe;
+    transition: 0.3s;
+}
+
+summary:hover {
+    background: #ddd6fe;
+}
+
+details details {
+    margin: 12px;
+}
+
+details details summary {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+details details summary:hover {
+    background: #e2e8f0;
+}
+
+/* ================================
+   H3 - CLICKABLE RANGE
+================================ */
+
+h3 {
+    display: inline-block;
+    background: linear-gradient(90deg, #7c3aed, #3b82f6);
+    color: white;
+    padding: 9px 18px;
+    margin: 15px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(124,58,237,0.2);
+    transition: 0.3s;
+}
+
+h3:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(90deg, #5b21b6, #2563eb);
+}
+
+/* ================================
+   H5 - CLICKABLE LINE
+================================ */
+
+h5 {
+    display: inline-block;
+    min-width: 45px;
+    text-align: center;
+    padding: 8px 12px;
+    margin: 5px 0;
+    background: #ede9fe;
+    color: #6d28d9;
+    border: 1px solid #c4b5fd;
+    border-radius: 7px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+h5:hover {
+    background: #7c3aed;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* ================================
+   LIST AND EXPLANATION
+================================ */
+
+ul {
+    list-style: none;
+    padding: 10px;
+}
+
+li {
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #fafafa;
+}
+
+li p {
+    line-height: 1.9;
+    margin-top: 8px;
+    color: #334155;
+}
+
+p {
+    overflow-wrap: anywhere;
+}
+
+/* Arabic text */
+summary,
+li p {
+    line-height: 1.9;
+}
+
+/* ================================
+   TABLE
+================================ */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #ddd6fe;
+}
+
+tr {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+tr:hover {
+    background: #ede9fe;
+}
+
+/* ================================
+   ASIDE - JAVASCRIPT DISPLAY
+================================ */
+
+aside#aff {
+    position: sticky;
+    top: 20px;
+    min-height: 250px;
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+    padding: 22px;
+    border-radius: 15px;
+    background: #0f172a;
+    color: #a5f3fc;
+    border: 2px solid #7c3aed;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+aside#aff:empty::before {
+    content: "💻 اضغط على رقم السطر أو عنوان الجزء لعرض كود JavaScript هنا...";
+    color: #94a3b8;
+    font-family: "Segoe UI", Arial, sans-serif;
+    direction: rtl;
+    display: block;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 950px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    aside#aff {
+        position: static;
+        max-height: 450px;
+        min-height: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    fieldset {
+        padding: 10px;
+    }
+
+    legend {
+        font-size: 19px;
+    }
+
+    summary {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    li {
+        padding: 8px;
+    }
+
+    aside#aff {
+        font-size: 12px;
+    }
+}
+
+</style>
